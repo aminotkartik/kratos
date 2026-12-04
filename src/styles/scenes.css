@@ -482,16 +482,18 @@
     mask-image: linear-gradient(180deg, #000 0, #000 58%, transparent 96%);
     -webkit-mask-image: linear-gradient(180deg, #000 0, #000 58%, transparent 96%);
   }
-  /* finale, phone: the logo was inheriting the desktop rule — left-aligned at
+  /* finale, phone: the logo used to inherit the desktop rule — left-aligned at
      6.4u, i.e. directly behind the reel's header buttons — and scaled to 26u,
-     more than half the screen width. It now sits centred in the clear band
-     below the header, at a mark-sized 14u. */
+     more than half the screen width. It now sits in the top-right corner of the
+     frame, below the header row, at a mark-sized 12u. */
+  /* top-right corner of the frame, mirroring the reel's own corner controls */
   .outro-logo {
-    left: 50%;
-    translate: -50% 0;
+    left: auto;
+    right: var(--pad-x);
+    translate: none;
     top: var(--pad-t);
-    width: calc(var(--u) * 14);
-    max-width: 42vw;
+    width: calc(var(--u) * 12);
+    max-width: 34vw;
   }
   .outro-card { inset: auto var(--pad-x) calc(var(--u) * 20) var(--pad-x); width: auto; top: auto; justify-content: flex-end; }
   .ol { font-size: calc(var(--u) * 8.4); } .ol-big { font-size: calc(var(--u) * 12); }
