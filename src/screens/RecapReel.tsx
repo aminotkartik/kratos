@@ -230,7 +230,7 @@ export function RecapReel() {
       <main
         ref={rootRef}
         className={`rl-root ${status === "paused" ? "is-paused" : ""} ${cinema ? "is-cinema" : ""}`}
-        style={{ ["--ink" as string]: palette.ink }}
+        style={{ ["--ink" as string]: palette.ink, ["--accent" as string]: palette.accent }}
         onPointerDown={onDown}
         onPointerUp={onUp}
         onPointerCancel={() => (touch.current = null)}

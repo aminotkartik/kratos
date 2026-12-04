@@ -127,8 +127,8 @@ button {
 .tx-wipe.chapter-in,
 .tx-zoom.chapter-in,
 .tx-glitch.chapter-in,
-.tx-slice.chapter-in { animation: enStory 0.62s var(--w-ease-story) backwards; }
-.tx-flash.chapter-in { animation: enFade 0.62s var(--w-ease-out) backwards; }
+.tx-slice.chapter-in { animation: enStory 0.55s var(--w-ease-story) backwards; }
+.tx-flash.chapter-in { animation: enFade 0.5s var(--w-ease-out) backwards; }
 @keyframes enStory {
   from { opacity: 0; transform: scale(1.035); }
   to { opacity: 1; transform: none; }
@@ -158,13 +158,15 @@ button {
   animation: fxGlow 0.75s var(--w-ease-out) forwards;
 }
 @keyframes fxGlow { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+/* the sliced "shutter" used to cut the frame into six flickering bands. It is now
+   one soft dissolving veil: same beat, no strobing. */
 .fx-slice {
   position: absolute; left: 0; right: 0; top: calc(var(--i) * 16.667%); height: 16.667%;
-  background: rgba(255, 255, 255, 0.05);
-  animation: fxSlice 0.5s var(--w-ease-out) calc(var(--i) * 0.03s) forwards;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.05), transparent 70%);
+  animation: fxSlice 0.9s var(--w-ease-story) calc(var(--i) * 0.015s) forwards;
   opacity: 0;
 }
-@keyframes fxSlice { 0% { opacity: 0; transform: translateY(40%); } 45% { opacity: 1; } 100% { opacity: 0; transform: translateY(0); } }
+@keyframes fxSlice { 0% { opacity: 0; } 40% { opacity: 0.7; } 100% { opacity: 0; } }
 .fx-rgb { display: none; }
 
 /* ───────────── beats (timed sub-scenes inside a chapter) ───────────── */
@@ -175,15 +177,17 @@ button {
   pointer-events: none;
   opacity: 0;
 }
+/* beats used to open with a 2.6x brightness spike on every sub-scene, which read
+   as a flicker each time a fact changed. They now cross-fade. */
 .beat { animation: beatIO calc(var(--d, 2) * 1s) linear calc(var(--s, 0) * 1s) both; }
-.beat-hold { animation: beatIn 0.4s ease-out calc(var(--s, 0) * 1s) forwards; }
+.beat-hold { animation: beatIn 0.5s ease-out calc(var(--s, 0) * 1s) forwards; }
 @keyframes beatIO {
-  0% { opacity: 0; filter: brightness(2.6); }
-  7% { opacity: 1; filter: none; }
-  90% { opacity: 1; }
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
   100% { opacity: 0; }
 }
-@keyframes beatIn { 0% { opacity: 0; filter: brightness(2.6); } 100% { opacity: 1; filter: none; } }
+@keyframes beatIn { 0% { opacity: 0; } 100% { opacity: 1; } }
 
 /* ───────────── photo treatment ───────────── */
 .photo { position: absolute; inset: 0; overflow: hidden; background: #0d0d0d; isolation: isolate; }
