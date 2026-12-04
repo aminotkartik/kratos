@@ -1,0 +1,73 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   WRAPPED 2026 — DESIGN TOKENS
+   The single source of truth for the recap system. Every component, scene and
+   9:16 frame reads from these. Change a value here and the whole deck follows.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── surfaces ──────────────────────────────────────────────────────────── */
+  --w-canvas: #121212; /* near black — core dark background */
+  --w-surface: #181818; /* elevated surface — cards, stat blocks, pills */
+  --w-surface-2: #1f1f1f; /* secondary surface — hover, secondary containers */
+
+  /* ── brand ─────────────────────────────────────────────────────────────── */
+  --w-accent: #1ed760; /* Spotify green — highlights, badges, CTAs */
+  --w-accent-ink: #07240f; /* text that sits on a green fill */
+
+  /* ── text ──────────────────────────────────────────────────────────────── */
+  --w-text: #ffffff; /* crisp white — headlines, key metrics */
+  --w-text-2: #b3b3b3; /* silver gray — subtitles, captions, metadata */
+
+  /* ── status ────────────────────────────────────────────────────────────── */
+  --w-alert: #f3727f; /* negative rose */
+  --w-warm: #ffa42b; /* warning amber */
+  --w-info: #539df5; /* announcement blue */
+
+  /* ── derived ───────────────────────────────────────────────────────────── */
+  --w-line: #2a2a2a; /* hairline dividers on dark */
+  --w-line-soft: #1f1f1f;
+  --w-scrim: linear-gradient(180deg, rgba(18, 18, 18, 0.82) 0%, rgba(18, 18, 18, 0.1) 34%, rgba(18, 18, 18, 0.94) 100%);
+
+  /* supporting tints for graphic overlays (never for text) */
+  --w-glow-accent: rgba(30, 215, 96, 0.16);
+  --w-glow-info: rgba(83, 157, 245, 0.14);
+
+  /* ── type ──────────────────────────────────────────────────────────────── */
+  --w-font-display: "Archivo Variable", "Archivo", "Instrument Sans Variable", system-ui, sans-serif;
+  --w-font-ui: "Instrument Sans Variable", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --w-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* display scale — condensed and heavy for stats, per the direction */
+  --w-d-stretch: 88%; /* Archivo variable width axis */
+
+  --w-t-hero: clamp(56px, 15vw, 190px); /* hero metric */
+  --w-t-display: clamp(34px, 8.4vw, 96px); /* slide headline */
+  --w-t-title: clamp(22px, 5vw, 44px); /* card title */
+  --w-t-eyebrow: clamp(10px, 1.35vw, 13px); /* eyebrow / label */
+  --w-t-body: clamp(14px, 1.9vw, 17px);
+  --w-t-caption: clamp(11px, 1.4vw, 13px);
+
+  --w-tracking-eyebrow: 0.14em;
+  --w-tracking-display: -0.03em;
+
+  /* ── space / radius ────────────────────────────────────────────────────── */
+  --w-gutter: 24px;
+  --w-gap: 16px;
+  --w-r-sm: 8px;
+  --w-r-md: 14px;
+  --w-r-lg: 22px;
+  --w-r-pill: 999px;
+
+  /* ── safe zones (9:16) ─────────────────────────────────────────────────── */
+  --w-safe-top: 96px; /* clear of the top progress bar */
+  --w-safe-bottom: 132px; /* clear of share / navigation controls */
+  --w-safe-x: 28px;
+
+  /* ── motion ────────────────────────────────────────────────────────────── */
+  --w-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --w-ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+  --w-ease-story: cubic-bezier(0.65, 0, 0.35, 1);
+  --w-dur-enter: 0.62s;
+  --w-dur-exit: 0.46s;
+  --w-dur-count: 1.5s;
+}

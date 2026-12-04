@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* "standard" carries the full weight + width axes in one file per subset */
+@import "@fontsource-variable/archivo/standard.css";
+@import "@fontsource-variable/instrument-sans/standard.css";
 @import "@fontsource/anton/latin-400.css";
 @import "@fontsource/barlow-condensed/latin-500.css";
 @import "@fontsource/barlow-condensed/latin-600.css";
@@ -9,3 +12,5 @@
 
 @import "./styles/wrapped.css";
 @import "./styles/scenes.css";
+@import "./styles/wrapped-system.css";
+@import "./styles/ds.css";
