@@ -1887,8 +1887,49 @@ body.route-story #root {
 .rl-stage .stage,
 .rl-stage .chapter,
 .rl-stage .scene { background: transparent; }
-.rl-stage .stats-bg { opacity: 0.34; }
-.rl-stage .artist-bg { opacity: 0.5; }
+/* ── photography is a texture, not the backdrop ────────────────────────────
+   The references lead with type and gradient and let imagery sit at the edge of
+   perception; the scenes were built the opposite way round. Rather than patch
+   every scene's own wrapper, dim the photo primitive itself and let the two
+   places where the image IS the story (the montage cuts and the disc) keep
+   their presence. */
+.rl-stage .scene .photo { opacity: 0.26; }
+.rl-stage .cut .photo { opacity: 0.62; }
+.rl-stage .cut-hold .photo { opacity: 0.3; }
+.rl-stage .artist-disc .photo { opacity: 1; }
+.rl-stage .outro-photo .photo { opacity: 0.5; }
+
+/* ── display type takes the chapter's colour ───────────────────────────────
+   In the references the hero line is never plain white: it is the accent, or a
+   tint of it. These are the headline classes each scene already uses, so this
+   changes colour only — no layout, no copy, no structure. Numbers and small
+   metadata stay at full contrast. */
+.rl-stage .stat-label,
+.rl-stage .genre-a,
+.rl-stage .genre-b,
+.rl-stage .champ-mega,
+.rl-stage .artist-name,
+.rl-stage .artist-pre,
+.rl-stage .ws-h1,
+.rl-stage .ws-h2,
+.rl-stage .all-1,
+.rl-stage .all-2,
+.rl-stage .acad-h1,
+.rl-stage .acad-h2,
+.rl-stage .oc-team,
+.rl-stage .war-name {
+  color: var(--accent);
+  text-shadow: none;
+}
+/* the line that carries the emotion gets the softer ink; the stat stays bright */
+.rl-stage .genre-b,
+.rl-stage .artist-name,
+.rl-stage .oc-team {
+  color: var(--ink);
+}
+.rl-stage .stat-val {
+  color: var(--ink);
+}
 .rl-stage .scene { padding: var(--pad-t) var(--pad-x) var(--pad-b); }
 
 /* the reel supplies its own header and progress, so the scene's stand down */
