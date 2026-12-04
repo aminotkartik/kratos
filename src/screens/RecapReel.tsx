@@ -241,18 +241,15 @@ export function RecapReel() {
             and every control share one canvas and nothing can drift outside it.
             On a phone that canvas fills the screen; on anything else it is
             letterboxed rather than stretched into the wrong shape. */}
-        {/* ── the colour field bleeds past the stage ──
-            On a phone the 9:16 stage is shorter than the screen, so a field
-            clipped to it stopped dead and left a black band under the controls.
-            The background is drawn full-bleed here and the stage masks its own
-            content on top, so the fluid runs to every edge of the device while
-            the story stays inside its frame. */}
-        <div className="rl-field">
+        <div className="rl-stage">
+          {/* ── everything lives inside the 9:16 frame ──
+              The colour field is clipped to the stage exactly like the story is,
+              so the reel reads as one framed canvas rather than a background
+              spilling into the letterbox. The strip outside the frame is the
+              reel's own surround. */}
           <Aurora palette={palette} seed={index} />
           <FlowCanvas slide={index} paused={status === "paused"} />
-        </div>
 
-        <div className="rl-stage">
           {/* the original experience, unchanged */}
           <div className="rl-scene">
             <WrappedStage index={index} runId={runId} />
