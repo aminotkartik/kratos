@@ -47,7 +47,7 @@ export function WrappedPhrase() {
 
           <div className="prog">
             <span className="mono time">
-              0:0<Counter to={5} from={0.5} dur={4.6} ease="linear" />
+              0:0<Counter to={5} from={0.5} dur={6.2} ease="linear" />
             </span>
             <div className="prog-track">
               <i />
@@ -68,7 +68,7 @@ export function WrappedPhrase() {
         <div className="plays">
           <div className="plays-lab mono">{phrase.playsLabel}</div>
           <div className="plays-num">
-            <Counter to={phrase.plays} from={0.8} dur={3.2} ease="inOutCubic" />
+            <Counter to={phrase.plays} from={0.8} dur={4.4} ease="inOutCubic" />
           </div>
           <div className="plays-lab mono">TIMES.</div>
         </div>

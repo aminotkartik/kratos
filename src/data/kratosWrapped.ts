@@ -269,9 +269,9 @@ export type ChapterMeta = { id: ChapterId; label: string; ms: number; tx: "wipe"
 export const chapters: ChapterMeta[] = [
   { id: "ignition", label: "THE IGNITION", ms: 5600, tx: "flash" },
   { id: "numbers", label: "THE YEAR IN NUMBERS", ms: 5200, tx: "glitch" },
-  { id: "workshop", label: "THE WORKSHOP NEVER SLEPT", ms: 5000, tx: "slice" },
+  { id: "workshop", label: "THE WORKSHOP NEVER SLEPT", ms: 5300, tx: "slice" },
   { id: "academics", label: "ACADEMIC DAMAGE REPORT", ms: 4600, tx: "wipe" },
-  { id: "phrase", label: "MOST PLAYED PHRASE", ms: 5600, tx: "zoom" },
+  { id: "phrase", label: "MOST PLAYED PHRASE", ms: 6400, tx: "zoom" },
   { id: "deptwar", label: "THE DEPARTMENTAL WAR", ms: 5600, tx: "slice" },
   { id: "genre", label: "TOP GENRE", ms: 4000, tx: "glitch" },
   { id: "hour", label: "MOST ACTIVE HOUR", ms: 4600, tx: "flash" },

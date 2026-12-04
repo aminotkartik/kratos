@@ -2,7 +2,9 @@ import { photos, type Photo as PhotoT } from "../../../data/assets";
 import { workshop } from "../../../data/kratosWrapped";
 import { Counter, Kinetic, Photo, Sparks } from "../primitives";
 
-const CUT = 0.34;
+/* Each frame holds 10% longer than the original 0.34s cut, so the six montage
+   photographs get room to land instead of strobing past. */
+const CUT = 0.374;
 const START = 0.15;
 
 type Frame = { tag: string; note: string; photo: PhotoT };
@@ -43,7 +45,7 @@ export function WorkshopMontage() {
 
       <div className="workshop-stat beat-hold" style={{ ["--s" as string]: holdAt + 1.5 }}>
         <div className="ws-num">
-          <Counter to={workshop.allNighters} from={holdAt + 1.55} dur={0.7} />
+          <Counter to={workshop.allNighters} from={holdAt + 1.55} dur={0.95} />
         </div>
         <div className="ws-num-label">ALL-NIGHTERS.</div>
         <div className="ws-badge" style={{ ["--d" as string]: `${holdAt + 2.15}s` }}>

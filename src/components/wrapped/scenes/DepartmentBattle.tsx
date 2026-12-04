@@ -24,7 +24,7 @@ export function DepartmentBattle() {
           <div className="war-vs" aria-hidden="true">VS</div>
           <div className="war-shake" aria-label="handshake">🤝</div>
           <div className="war-times">
-            <Counter to={deptWar.times} from={0.9} dur={1.2} />
+            <Counter to={deptWar.times} from={0.9} dur={1.6} />
             <span> TIMES.</span>
           </div>
         </div>
