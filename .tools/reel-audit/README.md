@@ -4,9 +4,10 @@ Headless Chrome checks that no text in any of the 12 chapters escapes the 9:16
 stage, in normal and fullscreen mode. This is how the out-of-bounds bugs were
 found — run it after touching scene layout.
 
-Setup (once):
+Setup (once). These are audit-only tools and are deliberately not listed in
+package.json, so the app's install stays lean:
 
-    npm i -D playwright-core @sparticuz/chromium
+    npm i -D --no-save playwright-core @sparticuz/chromium
 
 The AL2023 shared libs ship inside @sparticuz/chromium but are not on the loader
 path by default:
