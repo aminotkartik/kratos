@@ -53,7 +53,7 @@ export function ToxicRelationship() {
           ))}
         </div>
         <div className="to-fin mono" style={{ ["--d" as string]: "3.3s" }}>
-          FINANCE LAUGHED <b><Counter to={toxic.financeLaughs} from={3.35} dur={0.6} /></b> {toxic.financeLine.toUpperCase()}
+          FINANCE LAUGHED <b><Counter to={toxic.financeLaughs} from={3.35} dur={0.85} /></b> {toxic.financeLine.toUpperCase()}
         </div>
       </div>
     </section>

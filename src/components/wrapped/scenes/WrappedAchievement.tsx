@@ -48,12 +48,12 @@ export function WrappedAchievement() {
         <div className="champ-shade-full" />
         <div className="duo-stats">
           <div className="ds">
-            <div className="ds-num"><Counter to={A.nationalChampionships.value} from={4.55} dur={0.6} /><span>×</span></div>
+            <div className="ds-num"><Counter to={A.nationalChampionships.value} from={4.55} dur={0.85} /><span>×</span></div>
             <div className="ds-lab">{A.nationalChampionships.label}</div>
           </div>
           <div className="ds-sep" />
           <div className="ds">
-            <div className="ds-num ds-cy"><span>#</span><Counter to={A.fsg2023.rank} from={4.8} dur={0.6} /></div>
+            <div className="ds-num ds-cy"><span>#</span><Counter to={A.fsg2023.rank} from={4.8} dur={0.85} /></div>
             <div className="ds-lab">{A.fsg2023.label}</div>
             <div className="ds-sub mono">{A.fsg2023.event}</div>
           </div>

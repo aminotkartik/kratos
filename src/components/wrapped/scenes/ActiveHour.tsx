@@ -48,12 +48,12 @@ export function ActiveHour() {
             const a = (i / 96) * Math.PI * 2 - Math.PI / 2;
             const big = i % 4 === 0;
             return (
-              <line key={i} x1={200 + Math.cos(a) * (big ? 170 : 178)} y1={200 + Math.sin(a) * (big ? 170 : 178)} x2={200 + Math.cos(a) * 188} y2={200 + Math.sin(a) * 188} stroke={i >= 4 && i <= 12 ? "#FF641C" : "#D9E0E7"} strokeOpacity={big ? 0.9 : 0.35} strokeWidth={big ? 2.5 : 1} />
+              <line key={i} x1={200 + Math.cos(a) * (big ? 170 : 178)} y1={200 + Math.sin(a) * (big ? 170 : 178)} x2={200 + Math.cos(a) * 188} y2={200 + Math.sin(a) * 188} stroke={i >= 4 && i <= 12 ? "var(--warm)" : "var(--text-2)"} strokeOpacity={big ? 0.9 : 0.35} strokeWidth={big ? 2.5 : 1} />
             );
           })}
           <g transform={`rotate(${hand} 200 200)`}>
-            <line x1="200" y1="200" x2="200" y2="22" stroke="#00D5E9" strokeWidth="3" strokeLinecap="round" />
-            <circle cx="200" cy="200" r="6" fill="#00D5E9" />
+            <line x1="200" y1="200" x2="200" y2="22" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round" />
+            <circle cx="200" cy="200" r="6" fill="var(--accent)" />
           </g>
         </svg>
       </div>

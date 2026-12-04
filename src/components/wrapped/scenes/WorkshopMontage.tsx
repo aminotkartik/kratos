@@ -2,7 +2,9 @@ import { photos, type Photo as PhotoT } from "../../../data/assets";
 import { workshop } from "../../../data/kratosWrapped";
 import { Counter, Kinetic, Photo, Sparks } from "../primitives";
 
-const CUT = 0.34;
+/* Each frame holds 10% longer than the original 0.34s cut, so the six montage
+   photographs get room to land instead of strobing past. */
+const CUT = 0.374;
 const START = 0.15;
 
 type Frame = { tag: string; note: string; photo: PhotoT };
@@ -34,7 +36,7 @@ export function WorkshopMontage() {
         <Photo photo={photos.carE01} grade="night" move="in" dur={4} />
       </div>
       <div className="workshop-shade" style={{ ["--s" as string]: `${holdAt}s` }} />
-      <Sparks count={34} seed={9} color="#FF641C" origin="bottom" className="ws-sparks" />
+      <Sparks count={34} seed={9} color="var(--warm)" origin="bottom" className="ws-sparks" />
 
       <div className="workshop-copy">
         <Kinetic text={workshop.headline[0]} variant="slam" delay={holdAt + 0.05} stagger={0.02} className="ws-h1" as="h2" />
@@ -43,7 +45,7 @@ export function WorkshopMontage() {
 
       <div className="workshop-stat beat-hold" style={{ ["--s" as string]: holdAt + 1.5 }}>
         <div className="ws-num">
-          <Counter to={workshop.allNighters} from={holdAt + 1.55} dur={0.7} />
+          <Counter to={workshop.allNighters} from={holdAt + 1.55} dur={0.95} />
         </div>
         <div className="ws-num-label">ALL-NIGHTERS.</div>
         <div className="ws-badge" style={{ ["--d" as string]: `${holdAt + 2.15}s` }}>

@@ -1,7 +1,7 @@
 import { brand, photos } from "../../../data/assets";
 import { intro } from "../../../data/kratosWrapped";
 import { useTimeline } from "../../../hooks/useChapterTimeline";
-import { Kinetic, Photo, Sparks, Tachometer } from "../primitives";
+import { Kinetic, Photo, Tachometer } from "../primitives";
 
 /** SCENE 01 — THE IGNITION */
 export function WrappedIntro() {
@@ -17,22 +17,15 @@ export function WrappedIntro() {
 
   return (
     <section className="scene intro">
-      <div className="bp-grid intro-grid" />
       <div className="intro-car-wrap">
         <Photo photo={photos.carE01} grade="sil" move="in" dur={8} />
       </div>
-      <div className="intro-ghost" aria-hidden="true">
-        25–26
-      </div>
-      <Sparks count={26} seed={4} color="#00D5E9" className="intro-sparks" />
-      <div className="intro-scan" />
-      <div className="intro-flash" />
 
       <img src={brand.logoWhite} alt="Kratos Racing logo" className="intro-logo" draggable={false} />
 
       <div className="intro-left">
         <div className="beat intro-hook-wrap" style={{ ["--s" as string]: 1.0, ["--d" as string]: 2.1 }}>
-          <div className="mono-kicker">// IGNITION SEQUENCE · HV ARMED</div>
+          <div className="mono-kicker">Your 2025–26 in review</div>
           <Kinetic text={intro.hook} variant="type" delay={1.15} stagger={0.032} className="intro-hook" />
         </div>
 
@@ -50,11 +43,11 @@ export function WrappedIntro() {
         <Tachometer value={rpm} />
       </div>
 
-      <div className="intro-sys mono" aria-hidden="true">
-        <span>MOTOR ▸ OK</span>
-        <span>INVERTER ▸ OK</span>
-        <span>BMS ▸ OK</span>
-        <span>SLEEP ▸ NOT FOUND</span>
+      <div className="intro-sys" aria-hidden="true">
+        <span>412 all-nighters</span>
+        <span>96 CFD crashes</span>
+        <span>27 deadlines at 11:59</span>
+        <span>Sleep: not found</span>
       </div>
     </section>
   );

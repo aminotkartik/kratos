@@ -167,44 +167,44 @@ export function Tachometer({ value, className, label = "x1000 r/min", maxRpm = 1
           </feMerge>
         </filter>
         <radialGradient id="dialbg" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#0d1a22" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="#05080b" stopOpacity="0.95" />
+          <stop offset="0%" stopColor="#1b1b1b" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#0d0d0d" stopOpacity="0.95" />
         </radialGradient>
       </defs>
-      <circle cx="200" cy="200" r="192" fill="url(#dialbg)" stroke="#D9E0E7" strokeOpacity="0.25" strokeWidth="2" />
-      <circle cx="200" cy="200" r="184" fill="none" stroke="#00D5E9" strokeOpacity="0.2" strokeWidth="1" strokeDasharray="2 6" />
+      <circle cx="200" cy="200" r="192" fill="url(#dialbg)" stroke="var(--text-2)" strokeOpacity="0.25" strokeWidth="2" />
+      <circle cx="200" cy="200" r="184" fill="none" stroke="var(--accent)" strokeOpacity="0.2" strokeWidth="1" strokeDasharray="2 6" />
       <path d={arc(0, 1, 176)} fill="none" stroke="#fff" strokeOpacity="0.12" strokeWidth="6" strokeLinecap="round" />
-      <path d={arc(0.75, 1, 176)} fill="none" stroke="#FF641C" strokeOpacity="0.9" strokeWidth="6" strokeLinecap="round" />
+      <path d={arc(0.75, 1, 176)} fill="none" stroke="var(--warm)" strokeOpacity="0.9" strokeWidth="6" strokeLinecap="round" />
       <path
         d={arc(0, 1, 176)}
         pathLength={1}
         fill="none"
-        stroke={red ? "#FF641C" : "#00D5E9"}
+        stroke={red ? "var(--warm)" : "var(--accent)"}
         strokeWidth="6"
         strokeLinecap="round"
         strokeDasharray={`${Math.max(0.0001, value)} 1.2`}
         filter="url(#glow)"
       />
       {ticks.map((t, i) => (
-        <line key={i} x1={t.x0} y1={t.y0} x2={t.x1} y2={t.y1} stroke={t.hot ? "#FF641C" : "#D9E0E7"} strokeOpacity={t.major ? 0.95 : 0.4} strokeWidth={t.major ? 3 : 1.2} />
+        <line key={i} x1={t.x0} y1={t.y0} x2={t.x1} y2={t.y1} stroke={t.hot ? "var(--warm)" : "var(--text-2)"} strokeOpacity={t.major ? 0.95 : 0.4} strokeWidth={t.major ? 3 : 1.2} />
       ))}
       {labels.map((l) => (
-        <text key={l.n} x={l.x} y={l.y} fill={l.hot ? "#FF641C" : "#D9E0E7"} fontSize="19" textAnchor="middle" dominantBaseline="middle" className="tacho-num">
+        <text key={l.n} x={l.x} y={l.y} fill={l.hot ? "var(--warm)" : "var(--text-2)"} fontSize="19" textAnchor="middle" dominantBaseline="middle" className="tacho-num" fontFamily="var(--w-font-ui)" fontWeight="600">
           {l.n}
         </text>
       ))}
-      <text x="200" y="262" textAnchor="middle" className="tacho-rpm" fill={red ? "#FF641C" : "#fff"} fontSize="40">
+      <text x="200" y="262" textAnchor="middle" className="tacho-rpm" fill={red ? "var(--warm)" : "#fff"} fontSize="40" fontFamily="var(--w-font-display)" fontWeight="800" letterSpacing="-1">
         {String(Math.round(value * maxRpm)).padStart(5, "0")}
       </text>
-      <text x="200" y="284" textAnchor="middle" fill="#00D5E9" fontSize="12" className="tacho-num" letterSpacing="3">
+      <text x="200" y="284" textAnchor="middle" fill="var(--text-2)" fontSize="12" className="tacho-num" letterSpacing="3" fontFamily="var(--w-font-ui)" fontWeight="700">
         {label.toUpperCase()}
       </text>
       <g transform={`rotate(${angle} 200 200)`} filter="url(#glow)">
-        <polygon points="205,196 182,200 205,204 322,200.8 322,199.2" fill={red ? "#FF641C" : "#00D5E9"} />
+        <polygon points="205,196 182,200 205,204 322,200.8 322,199.2" fill={red ? "var(--warm)" : "var(--accent)"} />
         <line x1="152" y1="200" x2="186" y2="200" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
       </g>
-      <circle cx="200" cy="200" r="15" fill="#080A0D" stroke="#D9E0E7" strokeWidth="3" />
-      <circle cx="200" cy="200" r="5" fill={red ? "#FF641C" : "#00D5E9"} />
+      <circle cx="200" cy="200" r="15" fill="#121212" stroke="var(--text-2)" strokeWidth="3" />
+      <circle cx="200" cy="200" r="5" fill={red ? "var(--warm)" : "var(--accent)"} />
     </svg>
   );
 }
@@ -233,7 +233,7 @@ export function Waveform({ bars = 48, className, seed = 3, playing = true }: { b
 }
 
 /* ───────────────────────── Sparks / particles ───────────────────────── */
-export function Sparks({ count = 30, seed = 1, color = "#00D5E9", className, origin = "bottom" }: { count?: number; seed?: number; color?: string; className?: string; origin?: "bottom" | "center" | "point" }) {
+export function Sparks({ count = 30, seed = 1, color = "var(--accent)", className, origin = "bottom" }: { count?: number; seed?: number; color?: string; className?: string; origin?: "bottom" | "center" | "point" }) {
   const parts = useMemo(
     () =>
       Array.from({ length: count }, (_, i) => {
