@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { DesignSystem } from "./components/ds/DesignSystem";
-import { RecapStory } from "./screens/RecapStory";
+import { RecapReel } from "./screens/RecapReel";
 import { WrappedExperience } from "./components/wrapped/WrappedExperience";
 
 type Route = "recap" | "film" | "system";
@@ -14,7 +14,7 @@ function readRoute(): Route {
 
 /**
  * Routes
- *   /          the shipped recap — the product people use and share
+ *   /          the recap reel — fullscreen, continuous, present it or share it
  *   /#system   the design system reference (tokens, components, story frames)
  *   /#film     the original 16:9 cinematic cut
  */
@@ -35,5 +35,5 @@ export default function App() {
 
   if (route === "film") return <WrappedExperience />;
   if (route === "system") return <DesignSystem />;
-  return <RecapStory />;
+  return <RecapReel />;
 }

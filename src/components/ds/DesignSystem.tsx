@@ -110,7 +110,7 @@ export function DesignSystem() {
             <a href="#components">Components</a>
             <a href="#imagery">Imagery</a>
             <a href="#motion">Motion</a>
-            <a href="#" className="ds-nav-story" onClick={(e) => { e.preventDefault(); window.location.hash = ""; window.location.reload(); }}>Open the recap ↗</a>
+            <a href="#" className="ds-nav-story" onClick={(e) => { e.preventDefault(); window.location.hash = ""; window.location.reload(); }}>Open the reel ↗</a>
             <a href="#film">Cinematic cut</a>
           </div>
         </div>

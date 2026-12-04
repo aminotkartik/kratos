@@ -263,7 +263,7 @@ function championshipCard(): Card | null {
   if (!fb) return null;
   return {
     id: "champions",
-    kicker: `Champions of ${fb.event.toLowerCase()}`,
+    kicker: `${fb.event} · Champions`,
     headline: fb.headline,
     metrics: fb.wins.slice(0, 2).map((w) => ({ text: w.place, label: w.event.toLowerCase() })),
     sub: `${fb.venue}. Plus ${fb.dynamics.toLowerCase()}.`,
