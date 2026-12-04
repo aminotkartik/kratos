@@ -35,6 +35,11 @@ class KratosAudio {
     void this.ctx.resume();
   }
 
+  /** current mute state, so UI toggles can render the right icon */
+  isMuted() {
+    return this.muted;
+  }
+
   setMuted(m: boolean) {
     this.muted = m;
     if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 0.8, this.ctx.currentTime, 0.05);

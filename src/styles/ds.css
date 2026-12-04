@@ -1792,6 +1792,37 @@ body.route-story #root {
   overscroll-behavior: none;
 }
 
+/* the original experience renders full-bleed here, above the colour field.
+   It sizes everything in --u, so the stage scale has to be re-declared here
+   exactly as .wrapped-root declares it (portrait values, since the reel is
+   presented on a phone). */
+.rl-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  --u: min(1vw, 1.7778vh);
+  --pad-x: calc(var(--u) * 6);
+  --pad-t: calc(var(--u) * 5);
+  --pad-b: calc(var(--u) * 8);
+}
+@media (max-aspect-ratio: 1/1) {
+  .rl-scene {
+    --u: min(2.6vw, 1.25vh);
+    --pad-x: calc(var(--u) * 3.2);
+    --pad-t: calc(var(--u) * 5);
+    --pad-b: calc(var(--u) * 9);
+  }
+}
+/* the reel supplies its own header, so the scene's HUD stands down */
+.rl-scene .hud { display: none; }
+/* pause must freeze CSS animation too, not just the JS clock */
+.rl-root.is-paused *,
+.rl-root.is-paused *::before,
+.rl-root.is-paused *::after {
+  animation-play-state: paused !important;
+}
+
 .rl-root {
   position: fixed;
   inset: 0;
@@ -1810,6 +1841,7 @@ body.route-story #root {
   position: absolute;
   inset: 0;
   z-index: 0;
+  opacity: 0.85;
   background: var(--base, #101a13);
   transition: background 1.2s ease;
   overflow: hidden;
@@ -1879,6 +1911,29 @@ body.route-story #root {
   background: #fff;
   transform-origin: left;
   transform: scaleX(0);
+}
+
+/* the chapter progress reuses the existing component, restyled as hairline segments */
+.rl-progress .progress {
+  position: static;
+  inset: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  width: 100%;
+  display: flex;
+  gap: 3px;
+  opacity: 1;
+}
+.rl-progress .seg { padding: 6px 0; }
+.rl-progress .seg span {
+  height: 2px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.26);
+}
+.rl-progress .seg i {
+  border-radius: 99px;
+  background: #fff;
 }
 
 /* ── top row ──────────────────────────────────────────────────────────────── */
@@ -2095,6 +2150,36 @@ body.route-story #root {
 }
 .rl-sound svg { width: 18px; height: 18px; }
 
+.rl-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(6, 6, 8, 0.42);
+  backdrop-filter: blur(3px);
+  cursor: pointer;
+  text-align: center;
+  padding: 0 32px;
+}
+.rl-veil-kicker {
+  font-family: var(--w-font-display);
+  font-weight: 800;
+  font-size: clamp(20px, 5.6vw, 28px);
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6);
+}
+.rl-veil-hint {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
 .rl-toast {
   position: absolute;
   left: 50%;
@@ -2149,6 +2234,16 @@ body.route-story #root {
     right: auto;
     translate: -50% 0;
     width: 480px;
+  }
+  .rl-scene {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: 480px;
+    height: min(100vh, 860px);
+    border-radius: 26px;
+    overflow: hidden;
   }
   .rl-progress, .rl-top, .rl-foot {
     left: 50%;
