@@ -96,6 +96,9 @@ body.route-ds #root {
   white-space: nowrap;
   transition: color 0.18s, background 0.18s;
 }
+.ds-nav-links a.ds-nav-story {
+  color: var(--w-accent);
+}
 .ds-nav-links a:hover,
 .ds-nav-links a:focus-visible {
   color: var(--w-text);

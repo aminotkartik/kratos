@@ -114,6 +114,7 @@ export function DesignSystem() {
             <a href="#components">Components</a>
             <a href="#imagery">Imagery</a>
             <a href="#motion">Motion</a>
+            <a href="#story" className="ds-nav-story">Open the story ↗</a>
           </div>
         </div>
       </nav>

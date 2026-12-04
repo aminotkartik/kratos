@@ -19,7 +19,7 @@ export function TopGenre() {
         <Photo photo={photos.car2022} grade="warm" move="in" dur={4.4} />
       </div>
       <div className="speedlines" aria-hidden="true" />
-      <Sparks count={28} seed={7} color="#FF641C" className="genre-sparks" />
+      <Sparks count={28} seed={7} color="var(--warm)" className="genre-sparks" />
 
       <div className="game-hud mono" aria-hidden="true">
         <span>LAP 07/07</span>

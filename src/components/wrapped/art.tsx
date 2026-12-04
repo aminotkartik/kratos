@@ -7,11 +7,11 @@ export function CadArt() {
     <svg viewBox="0 0 400 230" className="art art-cad" aria-hidden="true">
       <defs>
         <pattern id="cadgrid" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M20 0H0V20" fill="none" stroke="#00D5E9" strokeOpacity=".15" strokeWidth=".6" />
+          <path d="M20 0H0V20" fill="none" stroke="var(--accent)" strokeOpacity=".15" strokeWidth=".6" />
         </pattern>
       </defs>
       <rect width="400" height="230" fill="url(#cadgrid)" />
-      <g fill="none" stroke="#00D5E9" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
+      <g fill="none" stroke="var(--accent)" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
         <circle className="draw" pathLength={1} cx="95" cy="150" r="38" />
         <circle className="draw" pathLength={1} cx="95" cy="150" r="21" />
         <circle className="draw" pathLength={1} cx="305" cy="150" r="42" />
@@ -22,10 +22,10 @@ export function CadArt() {
         <path className="draw" pathLength={1} d="M330 74 L388 64 L388 96 L352 104" />
         <path className="draw" pathLength={1} d="M130 120 L130 150 M262 64 L280 100 M168 98 L168 150 M204 82 L204 150" strokeOpacity=".6" />
       </g>
-      <g stroke="#FF641C" strokeWidth="1" fill="none">
+      <g stroke="var(--warm)" strokeWidth="1" fill="none">
         <path d="M30 206 H372 M30 200 V212 M372 200 V212" />
       </g>
-      <text x="200" y="222" textAnchor="middle" fill="#FF641C" fontSize="10" fontFamily="Share Tech Mono, monospace" letterSpacing="2">
+      <text x="200" y="222" textAnchor="middle" fill="var(--warm)" fontSize="10" fontFamily="ui-monospace, monospace" letterSpacing="2">
         L = ??? MM · REV_47_FINAL_v2_REAL
       </text>
     </svg>
@@ -36,7 +36,7 @@ export function CfdArt() {
   const lines = useMemo(() => Array.from({ length: 11 }, (_, i) => 28 + i * 17), []);
   return (
     <svg viewBox="0 0 400 230" className="art art-cfd" aria-hidden="true">
-      <rect width="400" height="230" fill="#05080b" />
+      <rect width="400" height="230" fill="#0d0d0d" />
       {lines.map((y, i) => {
         const c = `hsl(${220 - i * 20}, 90%, 58%)`;
         const bend = Math.abs(y - 115) < 50 ? (y < 115 ? -34 : 30) * (1 - Math.abs(y - 115) / 60) : 0;
@@ -53,8 +53,8 @@ export function CfdArt() {
           />
         );
       })}
-      <ellipse cx="200" cy="115" rx="66" ry="26" fill="#080A0D" stroke="#D9E0E7" strokeOpacity=".7" />
-      <text x="12" y="218" fill="#FF641C" fontSize="11" fontFamily="Share Tech Mono, monospace" letterSpacing="1.5">
+      <ellipse cx="200" cy="115" rx="66" ry="26" fill="#121212" stroke="var(--text-2)" strokeOpacity=".7" />
+      <text x="12" y="218" fill="var(--warm)" fontSize="11" fontFamily="ui-monospace, monospace" letterSpacing="1.5">
         SOLVER: RESIDUALS DIVERGED ▲
       </text>
     </svg>
@@ -65,20 +65,20 @@ export function PcbArt() {
   return (
     <svg viewBox="0 0 400 230" className="art art-pcb" aria-hidden="true">
       <rect width="400" height="230" fill="#04100f" />
-      <g fill="none" stroke="#00D5E9" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <g fill="none" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
         <path className="draw" pathLength={1} d="M10 40 H120 V92 H210 V58 H310 V128 H392" />
         <path className="draw" pathLength={1} d="M10 110 H70 V170 H170 V132 H250 V196 H392" />
         <path className="draw" pathLength={1} d="M10 200 H90 V150 M300 10 V58 M360 10 V90 H392" />
         <path className="draw" pathLength={1} d="M140 10 V40 M210 92 V132" strokeOpacity=".7" />
       </g>
       {[[120, 40], [210, 92], [310, 58], [70, 110], [170, 170], [250, 132], [90, 200], [392, 128]].map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="5.5" fill="#080A0D" stroke="#FF641C" strokeWidth="2" />
+        <circle key={i} cx={x} cy={y} r="5.5" fill="#121212" stroke="var(--warm)" strokeWidth="2" />
       ))}
-      <rect x="170" y="70" width="60" height="40" rx="3" fill="#0b1a1f" stroke="#D9E0E7" strokeOpacity=".6" />
-      <text x="200" y="94" textAnchor="middle" fill="#D9E0E7" fontSize="10" fontFamily="Share Tech Mono, monospace">
+      <rect x="170" y="70" width="60" height="40" rx="3" fill="#0b1a1f" stroke="var(--text-2)" strokeOpacity=".6" />
+      <text x="200" y="94" textAnchor="middle" fill="var(--text-2)" fontSize="10" fontFamily="ui-monospace, monospace">
         BMS-?
       </text>
-      <text x="12" y="222" fill="#FF641C" fontSize="11" fontFamily="Share Tech Mono, monospace" letterSpacing="1.5">
+      <text x="12" y="222" fill="var(--warm)" fontSize="11" fontFamily="ui-monospace, monospace" letterSpacing="1.5">
         CONTINUITY: ??? (IT BEEPED ONCE)
       </text>
     </svg>
@@ -101,14 +101,14 @@ export function GearArt() {
     <svg viewBox="0 0 400 230" className="art art-gear" aria-hidden="true">
       <rect width="400" height="230" fill="#0a0d11" />
       <g className="gear-spin" style={{ transformOrigin: "140px 115px" }}>
-        <path d={gearPath(140, 115, 70, 88, 14)} fill="#171B20" stroke="#D9E0E7" strokeWidth="2" />
-        <circle cx="140" cy="115" r="26" fill="#080A0D" stroke="#00D5E9" strokeWidth="2" />
+        <path d={gearPath(140, 115, 70, 88, 14)} fill="#171B20" stroke="var(--text-2)" strokeWidth="2" />
+        <circle cx="140" cy="115" r="26" fill="#121212" stroke="var(--accent)" strokeWidth="2" />
       </g>
       <g className="gear-spin-r" style={{ transformOrigin: "262px 142px" }}>
-        <path d={gearPath(262, 142, 46, 60, 10)} fill="#171B20" stroke="#FF641C" strokeWidth="2" />
-        <circle cx="262" cy="142" r="16" fill="#080A0D" stroke="#FF641C" strokeWidth="2" />
+        <path d={gearPath(262, 142, 46, 60, 10)} fill="#171B20" stroke="var(--warm)" strokeWidth="2" />
+        <circle cx="262" cy="142" r="16" fill="#121212" stroke="var(--warm)" strokeWidth="2" />
       </g>
-      <text x="12" y="220" fill="#00D5E9" fontSize="11" fontFamily="Share Tech Mono, monospace" letterSpacing="1.5">
+      <text x="12" y="220" fill="var(--accent)" fontSize="11" fontFamily="ui-monospace, monospace" letterSpacing="1.5">
         SPINDLE: 2400 RPM · PATIENCE: 0
       </text>
     </svg>
@@ -140,20 +140,20 @@ export function SanderDisc() {
           <circle cx="200" cy="200" r="190" />
         </clipPath>
       </defs>
-      <circle cx="200" cy="200" r="190" fill="url(#discbg)" stroke="#D9E0E7" strokeOpacity=".5" strokeWidth="3" />
+      <circle cx="200" cy="200" r="190" fill="url(#discbg)" stroke="var(--text-2)" strokeOpacity=".5" strokeWidth="3" />
       <rect x="0" y="0" width="400" height="400" filter="url(#grit)" clipPath="url(#discclip)" opacity=".9" />
       {[170, 140, 96].map((r) => (
-        <circle key={r} cx="200" cy="200" r={r} fill="none" stroke="#080A0D" strokeOpacity=".35" strokeWidth="1.5" />
+        <circle key={r} cx="200" cy="200" r={r} fill="none" stroke="#121212" strokeOpacity=".35" strokeWidth="1.5" />
       ))}
       {holes.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="15" fill="#080A0D" stroke="#00D5E9" strokeOpacity=".7" strokeWidth="2" />
+        <circle key={i} cx={x} cy={y} r="15" fill="#121212" stroke="var(--accent)" strokeOpacity=".7" strokeWidth="2" />
       ))}
       {inner.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="7" fill="#080A0D" />
+        <circle key={i} cx={x} cy={y} r="7" fill="#121212" />
       ))}
-      <circle cx="200" cy="200" r="34" fill="#00D5E9" />
-      <circle cx="200" cy="200" r="9" fill="#080A0D" />
-      <text x="200" y="152" textAnchor="middle" fill="#080A0D" fontSize="0" />
+      <circle cx="200" cy="200" r="34" fill="var(--accent)" />
+      <circle cx="200" cy="200" r="9" fill="#121212" />
+      <text x="200" y="152" textAnchor="middle" fill="#121212" fontSize="0" />
     </svg>
   );
 }
@@ -162,7 +162,7 @@ export function SanderDisc() {
 export function ArcArt() {
   return (
     <svg viewBox="0 0 400 600" className="art-arc" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="none" stroke="#00D5E9" strokeLinecap="round" strokeLinejoin="round">
+      <g fill="none" stroke="var(--accent)" strokeLinecap="round" strokeLinejoin="round">
         <path className="bolt" d="M40 -10 L70 120 L30 150 L90 290 L50 320 L120 470 L80 610" strokeWidth="3" />
         <path className="bolt b2" d="M320 -10 L290 90 L340 140 L300 260 L350 300 L310 430 L360 610" strokeWidth="2" />
         <path className="bolt b3" d="M190 -10 L210 100 L170 180 L220 280 L180 380 L230 500 L200 610" strokeWidth="1.5" />

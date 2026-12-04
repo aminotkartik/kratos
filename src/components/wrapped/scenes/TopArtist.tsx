@@ -12,12 +12,12 @@ export function TopArtist() {
       <div className="artist-bg">
         <Photo photo={photos.car2023} grade="duo" move="in" dur={4.5} />
       </div>
-      <Sparks count={30} seed={12} color="#D9E0E7" className="artist-dust" />
+      <Sparks count={30} seed={12} color="var(--text-2)" className="artist-dust" />
 
       <div className="artist-copy">
         <Kinetic text={artist.kicker} variant="slide" delay={0.05} stagger={0.03} className="artist-kicker" as="h2" />
         <div className="verified mono" style={{ ["--d" as string]: "0.5s" }}>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#00D5E9" /><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#080A0D" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="var(--accent)" /><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#121212" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           VERIFIED ARTIST
         </div>
         {parts.length > 0 && <Kinetic text={parts.join(" ")} variant="drop" delay={0.4} stagger={0.04} className="artist-pre" as="h2" />}

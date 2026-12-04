@@ -34,7 +34,7 @@ export function WorkshopMontage() {
         <Photo photo={photos.carE01} grade="night" move="in" dur={4} />
       </div>
       <div className="workshop-shade" style={{ ["--s" as string]: `${holdAt}s` }} />
-      <Sparks count={34} seed={9} color="#FF641C" origin="bottom" className="ws-sparks" />
+      <Sparks count={34} seed={9} color="var(--warm)" origin="bottom" className="ws-sparks" />
 
       <div className="workshop-copy">
         <Kinetic text={workshop.headline[0]} variant="slam" delay={holdAt + 0.05} stagger={0.02} className="ws-h1" as="h2" />
