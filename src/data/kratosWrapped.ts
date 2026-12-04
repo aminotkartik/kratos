@@ -33,6 +33,8 @@ export const identity = {
 
 /* ───────────────────── team-supplied draft stats ───────────────────── */
 export const teamSupplied = {
+  /** total listening time on the workshop playlists — drives the hero card */
+  minutesListened: 128406 as Metric,
   allNighters: 46,
   fbDeadlinesMetAt1159: 18,
   hoursLostToCfdCrashes: 348,

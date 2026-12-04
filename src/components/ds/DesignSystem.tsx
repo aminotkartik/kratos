@@ -1,14 +1,10 @@
 import { useState } from "react";
 import { photos } from "../../data/assets";
+import { buildCards } from "../../data/recap";
 import {
   CountUp,
   Frame,
-  FrameGenre,
-  FrameHeroStat,
   FrameShareCard,
-  FrameStatReel,
-  FrameTopArtist,
-  FrameTopFive,
   Icon,
   ReplayCounter,
   SpotifyGlyph,
@@ -114,7 +110,8 @@ export function DesignSystem() {
             <a href="#components">Components</a>
             <a href="#imagery">Imagery</a>
             <a href="#motion">Motion</a>
-            <a href="#story" className="ds-nav-story">Open the story ↗</a>
+            <a href="#" className="ds-nav-story" onClick={(e) => { e.preventDefault(); window.location.hash = ""; window.location.reload(); }}>Open the recap ↗</a>
+            <a href="#film">Cinematic cut</a>
           </div>
         </div>
       </nav>
@@ -351,11 +348,11 @@ export function DesignSystem() {
           <div className="ds-sec-head">
             <div>
               <span className="ds-eyebrow">04 — Story frames</span>
-              <h2 className="ds-h2">The recap, slide by slide</h2>
+              <h2 className="ds-h2">The recap, shipped</h2>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 10, alignItems: "flex-end" }}>
               <p className="ds-note" style={{ textAlign: "right" }}>
-                Six frames covering the full narrative arc. Counters animate on load.
+                Live cards from the shipping deck — identical to what the app renders and exports.
               </p>
               <div className="ds-safe-switch" role="group" aria-label="Safe zone overlay">
                 <button data-on={String(!safeZones)} onClick={() => setSafeZones(false)}>
@@ -369,12 +366,73 @@ export function DesignSystem() {
           </div>
 
           <div className="ds-frames">
-            <FrameHeroStat showSafe={safeZones} />
-            <FrameTopArtist showSafe={safeZones} />
-            <FrameTopFive showSafe={safeZones} />
-            <FrameShareCard showSafe={safeZones} />
-            <FrameGenre showSafe={safeZones} />
-            <FrameStatReel showSafe={safeZones} />
+            {buildCards()
+              .slice(0, 6)
+              .map((card, n) => (
+                <div className="ds-frame-shell" key={card.id}>
+                  <div className="ds-frame">
+                    <div className="rc-face">
+                      <div className="rc-art" data-treatment={card.treatment}>
+                        <img src={card.artwork.src} alt="" aria-hidden="true" style={{ objectPosition: card.artwork.pos ?? "50% 50%" }} />
+                        <div className="rc-tint" />
+                        <div className="rc-scrim" />
+                      </div>
+                      <div className="rc-body">
+                        <div className="rc-kicker">{card.kicker}</div>
+                        <div className={`rc-headline ${card.numeric ? "num" : "sm"}`}>
+                          {(card.headline.length <= 22 ? [card.headline] : card.headline.split(" ").reduce<string[][]>((lines, word) => {
+                            const lastArr = lines[lines.length - 1];
+                            if (lastArr && (lastArr.join(" ") + " " + word).length <= 17) lastArr.push(word);
+                            else lines.push([word]);
+                            return lines;
+                          }, []).slice(0, 4)).map((l, k) => <span key={k}>{l}</span>)}
+                        </div>
+                        {card.heroLabel && <div className="rc-hero-label">{card.heroLabel}</div>}
+                        {card.sub && <p className="rc-sub">{card.sub}</p>}
+                        {card.pills && (
+                          <div className="rc-pills">
+                            {card.pills.slice(0, 2).map((pl, k) => (
+                              <span key={pl} className={`rc-pill ${k === 0 ? "solid" : ""}`}>{pl}</span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      {safeZones && (
+                        <div className="ds-safe" aria-hidden="true">
+                          <div className="ds-safe-top-zone" />
+                          <div className="ds-safe-bot-zone" />
+                          <div className="ds-safe-tag">SAFE ZONE</div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <div className="ds-frame-cap">
+                    <b>{card.kicker}</b>
+                    <span className="ds-frame-num">{String(n + 1).padStart(2, "0")}</span>
+                  </div>
+                </div>
+              ))}
+          </div>
+
+          <div className="ds-spec" style={{ marginTop: 24 }}>
+            <span className="ds-spec-key">One source</span>
+            <span className="ds-spec-val">
+              These frames are the <b>shipped cards</b>, not mockups. They render from
+              <b> src/data/recap.ts</b>, which derives every card from the team figures in
+              <b> kratosWrapped.ts</b>. Cards without real data never appear.
+            </span>
+          </div>
+          <div className="ds-frames" style={{ marginTop: 26, gridTemplateColumns: "repeat(3, minmax(0,1fr))" }}>
+            <FrameShareCard showSafe={false} />
+          </div>
+
+          <div className="ds-spec">
+            <span className="ds-spec-key">Export</span>
+            <span className="ds-spec-val">
+              The same card is rasterised server-side to a <b>1080 × 1920 PNG</b> at
+              <b> /api/card?id=…</b>. That is what the Download button saves and what
+              social previews consume.
+            </span>
           </div>
         </section>
 
