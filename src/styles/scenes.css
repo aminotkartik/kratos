@@ -184,14 +184,9 @@
 .ctrl-play svg { color: #121212; width: 100%; height: 100%; }
 .plays { text-align: right; min-width: calc(var(--u) * 17); }
 .plays-lab { font-size: max(10px, calc(var(--u) * 1.2)); color: var(--accent); }
+/* the "personal reasons detected" notification that sat under the player was
+   removed with the phrase scene's toast block */
 .plays-num { font-family: var(--font-display); font-weight: var(--display-wght); font-stretch: var(--display-wdth); font-size: calc(var(--u) * 11); line-height: 0.95; color: #fff; text-shadow: 0 0 calc(var(--u) * 3) rgba(30, 215, 96, 0.6); }
-.toast { position: absolute; left: 50%; bottom: calc(var(--u) * 7.4); translate: -50% 0; display: flex; align-items: center; gap: calc(var(--u) * 1.4); padding: calc(var(--u) * 1) calc(var(--u) * 2) calc(var(--u) * 1) calc(var(--u) * 1.6); background: rgba(240, 244, 248, 0.97); color: #121212; border-left: calc(var(--u) * 0.6) solid var(--warm); box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 6) rgba(0, 0, 0, 0.6); min-width: calc(var(--u) * 44); animation: toastIn 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) 3.5s both; z-index: 3; }
-@keyframes toastIn { from { opacity: 0; transform: translateY(calc(var(--u) * 8)) scale(0.95); } to { opacity: 1; transform: none; } }
-.toast-ico { width: calc(var(--u) * 3.4); height: calc(var(--u) * 3.4); color: var(--warm); flex: none; }
-.toast-txt { display: flex; flex-direction: column; line-height: 1.1; }
-.toast-txt b { font-weight: 800; font-size: calc(var(--u) * 2.3); }
-.toast-txt span { font-weight: 600; font-size: calc(var(--u) * 1.9); color: #3a424b; }
-.toast-time { margin-left: auto; font-size: max(9px, calc(var(--u) * 1)); color: #6b7580; }
 
 /* ═══ 06 DEPARTMENT WAR ═══ */
 .war { background: #0d0d0d; }
@@ -454,8 +449,6 @@
   .lyric-line { font-size: calc(var(--u) * 5.2); }
   .plays { text-align: left; display: flex; align-items: baseline; gap: calc(var(--u) * 1.2); flex-wrap: wrap; }
   .plays-num { font-size: calc(var(--u) * 12); }
-  .toast { min-width: 0; width: calc(100% - var(--pad-x) * 2); bottom: calc(var(--u) * 17); }
-  .toast-txt b { font-size: calc(var(--u) * 2.8); } .toast-txt span { font-size: calc(var(--u) * 2.4); }
   /* war */
   .war-side { padding-top: calc(var(--u) * 6); width: 100%; height: 50%; bottom: auto; }
   .war-left { clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); top: 0; align-items: flex-start; }
@@ -614,7 +607,6 @@
   .player-meta, .prog { display: none; }
   .lyric-line { font-size: calc(var(--u) * 3.2); }
   .wave-wrap { height: calc(var(--u) * 4); }
-  .toast { bottom: calc(var(--u) * 9); }
   .war-center { top: 46%; }
   .war-right { padding-bottom: calc(var(--u) * 25); }
   .war-line { font-size: calc(var(--u) * 3.8); bottom: calc(var(--u) * 8); }

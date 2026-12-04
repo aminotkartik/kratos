@@ -163,7 +163,6 @@ export const phrase = {
   album: "Workshop Alibis, Vol. 2025–26",
   plays: teamSupplied.mostPlayedPhraseCount,
   playsLabel: "PLAYED APPROXIMATELY",
-  toast: { title: "Personal reasons detected.", body: "Workshop location confirmed." },
 };
 
 /* ───────────────────────── scene 06: dept war ───────────────────────── */
@@ -260,10 +259,10 @@ export const intro = {
 
 /* ───────────────────────── timeline ───────────────────────── */
 export type ChapterId =
-  | "ignition" | "numbers" | "workshop" | "academics" | "phrase" | "deptwar"
+  | "ignition" | "numbers" | "workshop" | "phrase" | "deptwar"
   | "genre" | "hour" | "toxic" | "artist"
-  /* in the type, out of the sequence: see the note in `chapters` */
-  | "champions" | "finale";
+  /* in the type, out of the sequence: their scene modules and data stay */
+  | "academics" | "champions" | "finale";
 
 export type ChapterMeta = { id: ChapterId; label: string; ms: number; tx: "wipe" | "zoom" | "glitch" | "flash" | "slice" };
 
@@ -272,16 +271,16 @@ export const chapters: ChapterMeta[] = [
   { id: "ignition", label: "THE IGNITION", ms: 5600, tx: "flash" },
   { id: "numbers", label: "THE YEAR IN NUMBERS", ms: 5200, tx: "glitch" },
   { id: "workshop", label: "THE WORKSHOP NEVER SLEPT", ms: 5300, tx: "slice" },
-  { id: "academics", label: "ACADEMIC DAMAGE REPORT", ms: 4600, tx: "wipe" },
   { id: "phrase", label: "MOST PLAYED PHRASE", ms: 6400, tx: "zoom" },
   { id: "deptwar", label: "THE DEPARTMENTAL WAR", ms: 5600, tx: "slice" },
   { id: "genre", label: "TOP GENRE", ms: 4000, tx: "glitch" },
   { id: "hour", label: "MOST ACTIVE HOUR", ms: 4600, tx: "flash" },
   { id: "toxic", label: "MOST TOXIC RELATIONSHIP", ms: 4200, tx: "wipe" },
   { id: "artist", label: "TOP ARTIST", ms: 4000, tx: "zoom" },
-  /* the championship reveal and the closing frame were removed from the reel;
-     `champions`/`finale` keep their ids so the data, share cards and scene
-     modules below stay intact and the sequence can be extended again later */
+  /* the academics report, the championship reveal and the closing frame were
+     removed from the reel; their ids stay in ChapterId so the data, share cards
+     and scene modules below remain intact and the sequence can be extended
+     again later */
 ];
 
 export const totalMs = chapters.reduce((a, c) => a + c.ms, 0);
