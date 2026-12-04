@@ -157,7 +157,7 @@ export function FlowCanvas({ slide, paused = false, className }: Props) {
       }) as WebGLRenderingContext | null) ??
       (canvas.getContext("experimental-webgl") as WebGLRenderingContext | null);
 
-    /* no WebGL: leave the CSS arcs in place and say nothing */
+    /* no WebGL: leave the CSS arcs in place, just mark the host */
     if (!gl) {
       host.classList.add("no-webgl");
       return;

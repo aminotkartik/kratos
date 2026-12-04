@@ -241,12 +241,18 @@ export function RecapReel() {
             and every control share one canvas and nothing can drift outside it.
             On a phone that canvas fills the screen; on anything else it is
             letterboxed rather than stretched into the wrong shape. */}
-        <div className="rl-stage">
-          {/* the spectral flow shader drives the background; the CSS arcs sit
-              beneath it and take over when WebGL is unavailable */}
+        {/* ── the colour field bleeds past the stage ──
+            On a phone the 9:16 stage is shorter than the screen, so a field
+            clipped to it stopped dead and left a black band under the controls.
+            The background is drawn full-bleed here and the stage masks its own
+            content on top, so the fluid runs to every edge of the device while
+            the story stays inside its frame. */}
+        <div className="rl-field">
           <Aurora palette={palette} seed={index} />
           <FlowCanvas slide={index} paused={status === "paused"} />
+        </div>
 
+        <div className="rl-stage">
           {/* the original experience, unchanged */}
           <div className="rl-scene">
             <WrappedStage index={index} runId={runId} />
