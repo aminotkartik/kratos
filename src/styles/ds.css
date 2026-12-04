@@ -1803,19 +1803,22 @@ body.route-story #root {
   overflow: hidden;
   --u: min(1vw, 1.7778vh);
   --pad-x: calc(var(--u) * 6);
-  --pad-t: calc(var(--u) * 5);
-  --pad-b: calc(var(--u) * 8);
+  /* top/bottom padding now clears the reel's own chrome: the header row sits
+     at ~58px, the footer at ~62px plus the safe-area inset */
+  --pad-t: calc(var(--u) * 9);
+  --pad-b: calc(var(--u) * 15);
 }
 @media (max-aspect-ratio: 1/1) {
   .rl-scene {
     --u: min(2.6vw, 1.25vh);
     --pad-x: calc(var(--u) * 3.2);
-    --pad-t: calc(var(--u) * 5);
-    --pad-b: calc(var(--u) * 9);
+    --pad-t: calc(var(--u) * 9);
+    --pad-b: calc(var(--u) * 16);
   }
 }
-/* the reel supplies its own header, so the scene's HUD stands down */
-.rl-scene .hud { display: none; }
+/* the reel supplies its own header and progress, so the scene's stand down */
+.rl-scene .hud,
+.rl-scene .progress { display: none; }
 /* pause must freeze CSS animation too, not just the JS clock */
 .rl-root.is-paused *,
 .rl-root.is-paused *::before,

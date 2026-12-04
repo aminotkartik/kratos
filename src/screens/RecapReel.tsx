@@ -222,15 +222,9 @@ export function RecapReel() {
         </div>}
 
         {!cinema && <header className="rl-top">
-          <button
-            className="rl-round"
-            onClick={() => {
-              window.location.hash = "#system";
-            }}
-            aria-label="Back to the overview"
-          >
+          <button className="rl-round" onClick={() => { audio.init(); prev(); }} aria-label="Previous chapter">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M19 12H5m0 0 6-6m-6 6 6 6" />
+              <path d="M15 5l-7 7 7 7" />
             </svg>
           </button>
 
