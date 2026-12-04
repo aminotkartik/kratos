@@ -1816,14 +1816,66 @@ body.route-story #root {
   height: min(calc(100vw * 16 / 9), 100vh);
   height: min(calc(100vw * 16 / 9), 100dvh, 100vh);
   overflow: hidden;
-  --u: min(4.167vw, 2.344vh);
+  /* u is calibrated to the SCENE DESIGN, not to a round fraction of the box.
+     The scenes were authored against --u: min(2.6vw, 1.25vh) on a full-bleed
+     phone, so the canvas is ~38-40u wide. This keeps that scale while letting
+     the height term cap it, then trims the reserved padding to what the reel
+     chrome actually needs (header 76px, footer 90px). */
+  --u: min(2.333vw, 1.25vh);
+  /* the stage's own box, exposed as viewport-independent lengths so children
+     can cap type against it instead of against the window */
+  --sw: min(100vw, calc(100vh * 9 / 16));
+  --sh: min(calc(100vw * 16 / 9), 100vh);
   --pad-x: calc(var(--u) * 3.2);
-  --pad-t: calc(var(--u) * 10);
-  --pad-b: calc(var(--u) * 17);
+  --pad-t: calc(var(--u) * 8);
+  --pad-b: calc(var(--u) * 9.5);
 }
 @supports (height: 100dvh) {
-  .rl-stage { --u: min(4.167vw, 2.344dvh); }
+  .rl-stage {
+    --u: min(2.333vw, 1.25dvh);
+    --sw: min(100vw, calc(100dvh * 9 / 16));
+    --sh: min(calc(100vw * 16 / 9), 100dvh);
+  }
 }
+/* ── containment ────────────────────────────────────────────────────────────
+   The scenes grew up on a full-bleed viewport, so a few of them still assume
+   more room than a 9:16 stage gives them. Rather than re-authoring twelve
+   scenes, the stage forbids any of its content escaping: display type that
+   used to run off the edge is clipped, and the handful of blocks that are
+   sized to the window are capped to the stage instead. */
+.rl-stage .scene,
+.rl-stage .stats-main,
+.rl-stage .stat-num,
+.rl-stage .acad-panel,
+.rl-stage .champ-copy,
+.rl-stage .artist-copy,
+.rl-stage .workshop-copy { max-width: 100%; }
+.rl-stage .stats-marquee,
+.rl-stage .intro-ghost,
+.rl-stage .stat-ghost,
+.rl-stage .speedlines { max-width: none; }
+
+/* a single hero word may not exceed the padded column */
+.rl-stage .stat-unit,
+.rl-stage .acad-val {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* the numbers row and the stamps row are the two that overflowed */
+.rl-stage .stat-num { min-width: 0; }
+.rl-stage .acad-row { grid-template-columns: minmax(0, 1fr) auto; }
+.rl-stage .acad-stamps { flex-wrap: wrap; max-width: 100%; }
+
+/* the artist track list ran off the bottom of the frame; it is trimmed by the
+   scene's own portrait rules instead of being clipped mid-line here */
+.rl-stage .tracks { min-height: 0; }
+
+/* the championship stat grid pushed its last figure past the edge */
+.rl-stage .p1-grid { min-width: 0; }
+.rl-stage .p1 { min-width: 0; overflow: hidden; }
+
 /* the scene fills the stage exactly and owns its inner padding */
 .rl-stage .rl-scene,
 .rl-stage .stage,
@@ -2304,28 +2356,29 @@ body.route-story #root {
   }
 }
 
-/* ── cinema mode: the one place allowed past 9:16 ──────────────────────────
-   Hiding the controls is a request to watch, so the stage fills the screen by
-   covering the surround and letting the scene crop. The *canvas* stays 9:16:
-   --u is pinned to the viewport height, so copy is still laid out and scaled
-   for a portrait frame, and .rl-root clips the overflow. */
+/* ── cinema mode: watch it big, never re-lay it out ────────────────────────
+   This used to redefine --u from the viewport height, so every measurement
+   jumped ~1.9x the moment you went fullscreen and pushed all twelve scenes out
+   of frame. That single line was the bug.
+
+   The unit now never changes. The 9:16 stage simply grows to the largest size
+   the screen allows and all scale is derived from that one --u, so the
+   composition is identical — just bigger — and the reel is letterboxed on the
+   surround rather than cropped or distorted. */
+.rl-root.is-cinema { background: #000; }
 .rl-root.is-cinema .rl-stage {
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
+  width: min(100vw, calc(100vh * 9 / 16));
+  width: min(100vw, calc(100dvh * 9 / 16));
+  height: min(calc(100vw * 16 / 9), 100vh);
+  height: min(calc(100vw * 16 / 9), 100dvh);
   border-radius: 0;
   box-shadow: none;
-  --u: 2.344vh;
   /* the controls are gone, so the scene may use the space they reserved */
   --pad-b: calc(var(--u) * 5);
 }
-@supports (height: 100dvh) {
-  .rl-root.is-cinema .rl-stage { --u: 2.344dvh; }
-}
 .rl-root.is-cinema .aurora {
-  width: 100vw;
-  height: 100vh;
-  height: 100dvh;
+  width: min(100vw, calc(100dvh * 9 / 16));
+  height: min(calc(100vw * 16 / 9), 100dvh);
   border-radius: 0;
   box-shadow: none;
 }

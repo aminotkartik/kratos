@@ -42,14 +42,22 @@
 .sc-row i { width: calc(var(--u) * 1.4); height: max(2px, calc(var(--u) * 0.22)); border-radius: 99px; background: rgba(255, 255, 255, 0.2); flex: none; }
 .sc-row.on { color: var(--text); } .sc-row.on i { background: var(--accent); }
 .sc-row.done { color: var(--text-2); } .sc-row.done i { background: #fff; }
-.stats-main { position: absolute; inset: var(--pad-t) var(--pad-x) var(--pad-b); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; z-index: 2; animation: statIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.stats-main { position: absolute; inset: var(--pad-t) var(--pad-x) var(--pad-b) var(--pad-x); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; z-index: 2; animation: statIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes statIn { from { opacity: 0; transform: translateX(calc(var(--u) * 8)) skewX(-8deg); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
 .stats-idx { font-family: var(--w-font-mono); font-weight: 400; letter-spacing: 0.1em; color: var(--text-2); font-size: max(10px, calc(var(--u) * 1.15)); margin-bottom: calc(var(--u) * 1.2); font-variant-numeric: tabular-nums; }
-.stat-num { position: relative; display: flex; align-items: baseline; gap: calc(var(--u) * 1.6); font-family: var(--font-display); font-weight: var(--display-wght); font-stretch: var(--display-wdth); font-size: calc(var(--u) * 30); line-height: 0.9; }
+.stat-num { position: relative; display: flex; align-items: baseline; gap: calc(var(--u) * 1.2); max-width: 100%; flex-wrap: nowrap; font-family: var(--font-display); font-weight: var(--display-wght); font-stretch: var(--display-wdth); font-size: calc(var(--u) * 30); line-height: 0.9; }
 .stat-num.digits-4 { font-size: calc(var(--u) * 28); } .stat-num.digits-5 { font-size: calc(var(--u) * 24); }
+/* the value is capped against the stage, not the window, so the number and its
+   unit can never push past the padded column on a narrow canvas */
+.stat-num .counter, .stat-num > span:not(.stat-ghost) { min-width: 0; }
+.stat-num { width: fit-content; }
+/* the unit rides inside the number row, so a 3-digit value plus "HRS" has to fit
+   one padded column — shrink before it falls off the edge */
+.stat-num.digits-3 .stat-unit,
+.stat-num.digits-4 .stat-unit { font-size: calc(var(--u) * 4.4); }
 .stat-val { color: #fff; text-shadow: 0 0 calc(var(--u) * 3) rgba(30, 215, 96, 0.55), calc(var(--u) * -0.6) 0 0 rgba(30, 215, 96, 0.5), calc(var(--u) * 0.6) 0 0 rgba(255, 164, 43, 0.45); }
 .stat-ghost { position: absolute; left: calc(var(--u) * 1.2); top: calc(var(--u) * 1.2); color: transparent; -webkit-text-stroke: 1px rgba(30, 215, 96, 0.5); animation: fadeIn 0.8s both; }
-.stat-unit { font-size: calc(var(--u) * 6); color: var(--accent); }
+.stat-unit { font-size: calc(var(--u) * 5); color: var(--accent); flex: none; }
 .stat-label { font-family: var(--font-cond); font-weight: 800; font-size: calc(var(--u) * 4.6); letter-spacing: 0.04em; margin: calc(var(--u) * 1.4) 0 0; text-transform: uppercase; }
 .stat-quip { margin: calc(var(--u) * 1.2) 0 0; font-family: var(--w-font-ui); font-weight: 500; font-size: max(11px, calc(var(--u) * 1.45)); letter-spacing: 0.01em; color: var(--text-2); opacity: 0; animation: fadeUp 0.5s 0.7s both; }
 
@@ -461,15 +469,31 @@
   .to-list span { font-size: calc(var(--u) * 2.6); }
   .toxic-kicker { font-size: calc(var(--u) * 4.8); }
   /* artist */
-  .artist-copy { width: auto; right: var(--pad-x); top: 46%; bottom: var(--pad-b); justify-content: flex-start; overflow: hidden; }
-  .artist-disc { right: 50%; translate: 50% 0; top: calc(var(--u) * 14); width: calc(var(--u) * 30); }
-  .artist-name { font-size: calc(var(--u) * 15); } .artist-pre { font-size: calc(var(--u) * 5.4); }
-  .tracks li { max-width: none; } .tracks { font-size: max(10px, calc(var(--u) * 2)); }
+  /* phone: the disc owns the top of the frame, the copy owns everything below
+     it. The copy block used to start at 46% and clip its own headline, so the
+     artist name was cut to "SANDE" and the track list fell under the footer. */
+  .artist-disc { right: 50%; translate: 50% 0; top: calc(var(--u) * 11); width: calc(var(--u) * 22); }
+  .artist-copy {
+    width: auto;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    top: calc(var(--u) * 36);
+    bottom: var(--pad-b);
+    justify-content: flex-start;
+  }
+  .artist-name { font-size: calc(var(--u) * 10); letter-spacing: -0.01em; }
+  .artist-pre { font-size: calc(var(--u) * 3.8); }
+  .artist-kicker { font-size: calc(var(--u) * 3.2); }
+  .artist-copy .tracks { margin-top: calc(var(--u) * 1); gap: calc(var(--u) * 0.4); }
+  /* the band below the disc only fits two credits before the footer — drop the
+     rest here rather than letting them collide with the controls */
+  .artist-copy .tracks li:nth-child(n + 3) { display: none; }
+  .tracks li { max-width: none; } .tracks { font-size: max(10px, calc(var(--u) * 1.7)); gap: calc(var(--u) * 0.4); }
   /* champs */
   .champ-copy, .champ-copy.wide { max-width: calc(100% - var(--pad-x) * 2); }
   .champ-mega { font-size: calc(var(--u) * 17); }
   .champ-h { font-size: calc(var(--u) * 7); }
-  .p1-grid { grid-template-columns: 1fr 1fr; } .p1 b { font-size: calc(var(--u) * 7); } .p1 span { font-size: calc(var(--u) * 2.8); }
+  .p1-grid { grid-template-columns: 1fr 1fr; } .p1 b { font-size: calc(var(--u) * 6); } .p1 span { font-size: max(9px, calc(var(--u) * 1.9)); line-height: 1.1; }
   .ex { font-size: calc(var(--u) * 2.6); }
   .duo-stats { flex-direction: column; gap: calc(var(--u) * 2); top: 38%; }
   .ds-sep { width: calc(var(--u) * 20); height: calc(var(--u) * 0.3); } .ds-num { font-size: calc(var(--u) * 17); } .ds-lab { font-size: calc(var(--u) * 4.4); }
@@ -521,8 +545,9 @@
   .ws-h1 { font-size: calc(var(--u) * 6); } .ws-h2 { font-size: calc(var(--u) * 6.6); } .ws-num { font-size: calc(var(--u) * 16); }
   .acad { gap: calc(var(--u) * 1.2); }
   .acad-panel { flex: none; gap: calc(var(--u) * 1.6); justify-content: flex-start; padding: calc(var(--u) * 1.4); }
-  .acad-row { grid-template-columns: 1fr calc(var(--u) * 20); }
+  .acad-row { grid-template-columns: 1fr calc(var(--u) * 15); }
   .acad-label { font-size: calc(var(--u) * 2.4); }
+  .acad-stamps { flex-wrap: wrap; justify-content: flex-start; }
   .acad-fallback { white-space: normal; font-size: calc(var(--u) * 1.8); line-height: 1.05; }
   .acad-stamps { margin: calc(var(--u) * 0.6) 0; } .stamp small { font-size: max(9px, calc(var(--u) * 1)); } .stamp b { font-size: calc(var(--u) * 3); }
   .acad-h1 { font-size: calc(var(--u) * 5); } .acad-h2 { font-size: calc(var(--u) * 6.6); }
@@ -546,8 +571,7 @@
   .tp-name { font-size: calc(var(--u) * 5.2); }
   .rel-status { font-size: calc(var(--u) * 4.6); }
   .to-list span { font-size: calc(var(--u) * 2.3); }
-  .artist-name { font-size: calc(var(--u) * 10.5); } .artist-pre { font-size: calc(var(--u) * 4.4); } .artist-kicker { font-size: calc(var(--u) * 4); }
-  .artist-copy { top: 50%; }
+  .artist-name { font-size: calc(var(--u) * 9.4); } .artist-pre { font-size: calc(var(--u) * 3.6); } .artist-kicker { font-size: calc(var(--u) * 3); }
   .champ-mega { font-size: calc(var(--u) * 7.2); }
   .champ-h { font-size: calc(var(--u) * 6.4); }
   .p1 b { font-size: calc(var(--u) * 6); } .p1 span { font-size: calc(var(--u) * 2.4); }
