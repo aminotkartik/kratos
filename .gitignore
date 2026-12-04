@@ -6,3 +6,6 @@ server-dist
 
 # reel audit artefacts
 .tools/reel-audit/shots/
+
+# verification screenshots from the reel audit
+shots/
