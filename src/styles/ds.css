@@ -2180,6 +2180,60 @@ body.route-story #root {
   color: rgba(255, 255, 255, 0.7);
 }
 
+/* watch mode: nothing but the story */
+.rl-cinema {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  cursor: pointer;
+  padding: 0;
+  backdrop-filter: blur(10px);
+  transition: background 0.16s, transform 0.16s;
+}
+.rl-cinema:hover { background: rgba(255, 255, 255, 0.24); }
+.rl-cinema:active { transform: scale(0.94); }
+.rl-cinema svg { width: 18px; height: 18px; }
+
+.rl-root.is-cinema {
+  cursor: none;
+}
+/* the story may use the space the controls just gave back */
+.rl-root.is-cinema .rl-scene {
+  --pad-b: calc(var(--u) * 4);
+}
+.rl-exit {
+  position: absolute;
+  z-index: 20;
+  right: 14px;
+  bottom: calc(max(14px, env(safe-area-inset-bottom)) + 2px);
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 12, 14, 0.5);
+  color: rgba(255, 255, 255, 0.55);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0.35;
+  backdrop-filter: blur(8px);
+  transition: opacity 0.2s, background 0.2s;
+}
+.rl-exit:hover { opacity: 1; background: rgba(12, 12, 14, 0.75); }
+/* a phone has no Esc key: taps restore the controls instead */
+@media (hover: none) {
+  .rl-exit { display: none; }
+}
+
 .rl-toast {
   position: absolute;
   left: 50%;

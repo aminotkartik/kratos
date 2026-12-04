@@ -60,11 +60,24 @@ export function RecapReel() {
   const cards = useMemo(() => buildCards(), []);
   const [toast, setToast] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /** cinema mode: every control hides and the reel plays end to end */
+  const [cinema, setCinema] = useState(false);
 
   const chapter = chapters[index];
   const palette = palettes[chapterPalette[chapter.id] ?? "emerald"];
   const cardId = chapterCard[chapter.id];
   const card: Card | undefined = cardId ? cards.find((c) => c.id === cardId) : undefined;
+
+  /* cinema mode: hide the UI, restart from the top, play through */
+  const beginCinema = useCallback(() => {
+    audio.init();
+    setCinema(true);
+    goTo(0);
+    start();
+  }, [goTo, start]);
+
+  /* leaving cinema on Escape or after a tap that is not a swipe */
+  const exitCinema = useCallback(() => setCinema(false), []);
 
   /* the story starts on the first tap: audio only unlocks on a gesture */
   const begin = useCallback(() => {
@@ -114,6 +127,15 @@ export function RecapReel() {
         case "m":
           audio.setMuted(!audio.isMuted());
           break;
+        case "Escape":
+          setCinema(false);
+          break;
+        case "f":
+          setCinema((c) => !c);
+          break;
+        case "h":
+          setCinema((c) => !c);
+          break;
       }
     };
     window.addEventListener("keydown", on);
@@ -121,9 +143,9 @@ export function RecapReel() {
   }, [next, prev, toggle, goTo, start]);
 
   /* horizontal swipe */
-  const touch = useRef<{ x: number; y: number } | null>(null);
+  const touch = useRef<{ x: number; y: number; t: number } | null>(null);
   const onDown = (e: React.PointerEvent) => {
-    touch.current = { x: e.clientX, y: e.clientY };
+    touch.current = { x: e.clientX, y: e.clientY, t: performance.now() };
   };
   const onUp = (e: React.PointerEvent) => {
     const t = touch.current;
@@ -131,6 +153,12 @@ export function RecapReel() {
     if (!t) return;
     const dx = t.x - e.clientX;
     const dy = t.y - e.clientY;
+    const moved = Math.hypot(dx, dy);
+    // a tap while watching brings the controls back — the only way out on a phone
+    if (moved < 12 && performance.now() - t.t < 320) {
+      if (cinema) setCinema(false);
+      return;
+    }
     if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy)) {
       audio.init();
       if (dx > 0) next();
@@ -174,7 +202,7 @@ export function RecapReel() {
   return (
     <WrappedContext.Provider value={{ clock, reducedMotion: false, cue: (n) => audio.cue(n) }}>
       <main
-        className={`rl-root ${status === "paused" ? "is-paused" : ""}`}
+        className={`rl-root ${status === "paused" ? "is-paused" : ""} ${cinema ? "is-cinema" : ""}`}
         style={{ ["--ink" as string]: palette.ink }}
         onPointerDown={onDown}
         onPointerUp={onUp}
@@ -189,11 +217,11 @@ export function RecapReel() {
         </div>
 
         {/* ── reel chrome ── */}
-        <div className="rl-progress" aria-hidden="false">
+        {!cinema && <div className="rl-progress" aria-hidden="false">
           <WrappedProgress index={index} clock={clock} onSeek={goTo} active={status !== "idle"} />
-        </div>
+        </div>}
 
-        <header className="rl-top">
+        {!cinema && <header className="rl-top">
           <button
             className="rl-round"
             onClick={() => {
@@ -213,16 +241,16 @@ export function RecapReel() {
               {status === "paused" ? <path d="M8 5.5v13l11-6.5-11-6.5Z" /> : <path d="M8 5h3v14H8zM13 5h3v14h-3z" />}
             </svg>
           </button>
-        </header>
+        </header>}
 
-        {status === "idle" && (
+        {!cinema && status === "idle" && (
           <div className="rl-veil" role="button" tabIndex={0} onClick={begin}>
             <span className="rl-veil-kicker">Tap to start the reel</span>
             <span className="rl-veil-hint">Sound on · {chapters.length} chapters · arrow keys to scrub</span>
           </div>
         )}
 
-        <footer className="rl-foot">
+        {!cinema && <footer className="rl-foot">
           <button className="rl-next" onClick={() => { audio.init(); next(); }} aria-label="Next chapter">
             <span>Next</span>
             <i>
@@ -236,13 +264,26 @@ export function RecapReel() {
             {busy ? "Preparing…" : "Share this story"}
           </button>
 
+          <button className="rl-cinema" onClick={beginCinema} aria-label="Hide controls and play the reel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 9V6a2 2 0 0 1 2-2h3M20 9V6a2 2 0 0 0-2-2h-3M4 15v3a2 2 0 0 0 2 2h3M20 15v3a2 2 0 0 1-2 2h-3" />
+          </svg>
+          </button>
+
           <button className="rl-sound" onClick={() => { audio.init(); audio.setMuted(!audio.isMuted()); }} aria-label="Toggle sound">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
               <path d="M4 9v6h4l5 4V5L8 9H4Z" />
               <path d="M17 8.5a5 5 0 0 1 0 7" />
             </svg>
           </button>
-        </footer>
+        </footer>}
+
+        {/* the only affordance in cinema mode: a quiet way back out */}
+        {cinema && (
+          <button className="rl-exit" onClick={exitCinema} aria-label="Show controls">
+            Esc
+          </button>
+        )}
 
         {toast && <div className="rl-toast">{toast}</div>}
       </main>

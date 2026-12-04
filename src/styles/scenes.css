@@ -378,10 +378,8 @@
 .outro-hero img { filter: contrast(1.1) saturate(1.05) brightness(0.86); }
 .outro-hero.photo::after { background: radial-gradient(ellipse at 60% 60%, rgba(30, 215, 96, 0.1), transparent 60%); }
 .outro-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18, 18, 18, 0.92) 0%, rgba(18, 18, 18, 0.55) 40%, rgba(18, 18, 18, 0) 72%), linear-gradient(0deg, rgba(18, 18, 18, 0.7), transparent 35%), linear-gradient(180deg, rgba(18, 18, 18, 0.5), transparent 25%); }
-.outro-letterbox::before, .outro-letterbox::after { content: ""; position: absolute; left: 0; right: 0; height: calc(var(--u) * 3.4); background: #000; z-index: 4; }
-.outro-letterbox::before { top: 0; } .outro-letterbox::after { bottom: 0; }
 .outro-logo { position: absolute; left: var(--pad-x); top: calc(var(--u) * 6.4); width: calc(var(--u) * 19); z-index: 5; filter: drop-shadow(0 0 calc(var(--u) * 1.4) rgba(30, 215, 96, 0.7)); animation: logoIn 1s cubic-bezier(0.6, 0, 0.2, 1) 0.3s both; }
-.outro-lines, .outro-card { inset: calc(var(--u) * 19) auto var(--pad-b) var(--pad-x); width: 48%; display: flex; flex-direction: column; justify-content: center; z-index: 5; }
+.outro-card { inset: calc(var(--u) * 19) auto calc(var(--u) * 22) var(--pad-x); width: 52%; display: flex; flex-direction: column; justify-content: center; z-index: 5; }
 .ol { font-family: var(--font-display); font-weight: var(--display-wght); font-stretch: var(--display-wdth); font-size: calc(var(--u) * 7); line-height: 1.02; color: #fff; text-transform: uppercase; text-shadow: 0 0 calc(var(--u) * 3) rgba(0, 0, 0, 0.8); }
 .ol-big { font-size: calc(var(--u) * 11); color: var(--accent); text-shadow: 0 0 calc(var(--u) * 5) rgba(30, 215, 96, 0.6); }
 .oc-team { font-family: var(--font-display); font-weight: var(--display-wght); font-stretch: var(--display-wdth); font-size: calc(var(--u) * 7.2); line-height: 0.98; color: #fff; text-transform: uppercase; text-shadow: 0 0 calc(var(--u) * 3) rgba(0, 0, 0, 0.8); }
@@ -480,7 +478,7 @@
   .next-chip { top: auto; bottom: calc(var(--u) * 11); left: var(--pad-x); right: var(--pad-x); text-align: left; border-right: 0; border-left: calc(var(--u) * 0.5) solid var(--warm); }
   /* finale */
   .outro-photo { left: 0; }
-  .outro-lines, .outro-card { inset: auto var(--pad-x) var(--pad-b) var(--pad-x); width: auto; top: calc(var(--u) * 22); justify-content: flex-start; }
+  .outro-card { inset: auto var(--pad-x) calc(var(--u) * 26) var(--pad-x); width: auto; top: auto; justify-content: flex-end; }
   .outro-logo { width: calc(var(--u) * 26); }
   .ol { font-size: calc(var(--u) * 8.4); } .ol-big { font-size: calc(var(--u) * 12); }
   .oc-team { font-size: calc(var(--u) * 9); } .oc-tag, .oc-wrap { font-size: calc(var(--u) * 5); }
