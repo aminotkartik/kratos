@@ -1796,26 +1796,41 @@ body.route-story #root {
    It sizes everything in --u, so the stage scale has to be re-declared here
    exactly as .wrapped-root declares it (portrait values, since the reel is
    presented on a phone). */
-.rl-scene {
+/* ── the stage: a strict 9:16 canvas, whatever the window ───────────────────
+   Everything the story draws lives inside .rl-stage. Its size is the smaller of
+   (full width, the width implied by the viewport height), so it always fits
+   while staying exactly 9:16 — never stretched, and never wide enough for a
+   landscape layout to place things outside a portrait frame.
+
+   --u is the unit every scene measures in. On a 9:16 canvas --u * 24 is the
+   full width and --u * 42.67 the full height, so 100/24 = 4.167vw and
+   100/42.67 = 2.344vh. */
+.rl-stage {
   position: absolute;
-  inset: 0;
   z-index: 2;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(100vw, calc(100vh * 9 / 16));
+  width: min(100vw, calc(100dvh * 9 / 16), calc(100vh * 9 / 16));
+  height: min(calc(100vw * 16 / 9), 100vh);
+  height: min(calc(100vw * 16 / 9), 100dvh, 100vh);
   overflow: hidden;
-  --u: min(1vw, 1.7778vh);
-  --pad-x: calc(var(--u) * 6);
-  /* top/bottom padding now clears the reel's own chrome: the header row sits
-     at ~58px, the footer at ~62px plus the safe-area inset */
-  --pad-t: calc(var(--u) * 9);
-  --pad-b: calc(var(--u) * 15);
+  --u: min(4.167vw, 2.344vh);
+  --pad-x: calc(var(--u) * 3.2);
+  --pad-t: calc(var(--u) * 10);
+  --pad-b: calc(var(--u) * 17);
 }
-@media (max-aspect-ratio: 1/1) {
-  .rl-scene {
-    --u: min(2.6vw, 1.25vh);
-    --pad-x: calc(var(--u) * 3.2);
-    --pad-t: calc(var(--u) * 9);
-    --pad-b: calc(var(--u) * 16);
-  }
+@supports (height: 100dvh) {
+  .rl-stage { --u: min(4.167vw, 2.344dvh); }
 }
+/* the scene fills the stage exactly and owns its inner padding */
+.rl-stage .rl-scene,
+.rl-stage .stage,
+.rl-stage .chapter,
+.rl-stage .scene { position: absolute; inset: 0; }
+.rl-stage .scene { padding: var(--pad-t) var(--pad-x) var(--pad-b); }
+
 /* the reel supplies its own header and progress, so the scene's stand down */
 .rl-scene .hud,
 .rl-scene .progress { display: none; }
@@ -1842,7 +1857,11 @@ body.route-story #root {
 /* ── aurora field ─────────────────────────────────────────────────────────── */
 .aurora {
   position: absolute;
-  inset: 0;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(100vw, calc(100dvh * 9 / 16), calc(100vh * 9 / 16));
+  height: min(calc(100vw * 16 / 9), 100dvh, 100vh);
   z-index: 0;
   opacity: 0.85;
   background: var(--base, #101a13);
@@ -2272,42 +2291,43 @@ body.route-story #root {
 }
 .rl-empty code { color: #1ed760; }
 
-/* desktop: hold the reel at phone width instead of stretching it edge to edge */
-@media (min-aspect-ratio: 3/4) {
+/* ── wider than 9:16: frame the stage instead of stretching it ──────────────
+   The stage keeps its exact 9:16 ratio; this only adds the surround — a darker
+   field, rounded corners, a shadow — so a laptop shows the same composition as
+   a phone. */
+@media (min-aspect-ratio: 9/16) {
   .rl-root { background: #060606; }
-
+  .rl-stage,
   .aurora {
-    inset: auto;
-    top: 50%;
-    left: 50%;
-    translate: -50% -50%;
-    width: 480px;
-    height: min(100vh, 860px);
-    border-radius: 26px;
+    border-radius: 22px;
     box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.9);
   }
-  .rl-body {
-    left: 50%;
-    right: auto;
-    translate: -50% 0;
-    width: 480px;
-  }
-  .rl-scene {
-    inset: auto;
-    top: 50%;
-    left: 50%;
-    translate: -50% -50%;
-    width: 480px;
-    height: min(100vh, 860px);
-    border-radius: 26px;
-    overflow: hidden;
-  }
-  .rl-progress, .rl-top, .rl-foot {
-    left: 50%;
-    right: auto;
-    translate: -50% 0;
-    width: 448px;
-  }
+}
+
+/* ── cinema mode: the one place allowed past 9:16 ──────────────────────────
+   Hiding the controls is a request to watch, so the stage fills the screen by
+   covering the surround and letting the scene crop. The *canvas* stays 9:16:
+   --u is pinned to the viewport height, so copy is still laid out and scaled
+   for a portrait frame, and .rl-root clips the overflow. */
+.rl-root.is-cinema .rl-stage {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  border-radius: 0;
+  box-shadow: none;
+  --u: 2.344vh;
+  /* the controls are gone, so the scene may use the space they reserved */
+  --pad-b: calc(var(--u) * 5);
+}
+@supports (height: 100dvh) {
+  .rl-root.is-cinema .rl-stage { --u: 2.344dvh; }
+}
+.rl-root.is-cinema .aurora {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

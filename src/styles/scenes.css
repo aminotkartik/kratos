@@ -12,7 +12,7 @@
 /* ═══ 01 IGNITION ═══ */
 .intro { background: var(--canvas); }
 .intro-car-wrap { position: absolute; inset: 0; clip-path: inset(0 100% 0 0); animation: revealX 1.4s cubic-bezier(0.6, 0, 0.2, 1) 0.7s forwards; }
-@keyframes scanX { 0% { opacity: 1; transform: translateX(calc(var(--u) * -3)); } 99% { opacity: 1; } 100% { opacity: 0; transform: translateX(104vw); } }
+@keyframes scanX { 0% { opacity: 1; transform: translateX(calc(var(--u) * -3)); } 99% { opacity: 1; } 100% { opacity: 0; transform: translateX(calc(var(--u) * 104)); } }
 @keyframes flashPop { 0% { opacity: 0; } 12% { opacity: 0.95; } 100% { opacity: 0; } }
 .intro-ghost { position: absolute; left: calc(var(--u) * 3); bottom: calc(var(--u) * 3.4); font-family: var(--font-display); font-weight: var(--display-wght); font-stretch: var(--display-wdth); letter-spacing: -0.04em; font-size: calc(var(--u) * 40); line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1); opacity: 0; animation: ghostIn 0.9s ease-out 2.95s forwards; white-space: nowrap; }
 @keyframes ghostIn { from { opacity: 0; transform: scale(1.25); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
@@ -390,7 +390,7 @@
 .oc-sign { margin: calc(var(--u) * 1.2) 0 0; font-size: max(12px, calc(var(--u) * 1.7)); color: var(--warm); letter-spacing: 0.14em; opacity: 0; animation: fadeUp 0.6s var(--d) both; text-shadow: 0 0 calc(var(--u) * 1) #000; }
 
 /* ═══════════ PORTRAIT / MOBILE ═══════════ */
-@media (max-aspect-ratio: 1/1) {
+@media (max-aspect-ratio: 1/1), (max-width: 90000px) {
   .scene { padding-top: calc(var(--u) * 6); }
   /* intro */
   .intro-tacho { right: 50%; translate: 50% 0; top: calc(var(--u) * 8); width: calc(var(--u) * 30); }
@@ -508,7 +508,7 @@
 .war-shake, .tp-hand { font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; }
 
 /* ═══ PORTRAIT FIT PASS — every word must fit ~calc(var(--u) * 32) of width ═══ */
-@media (max-aspect-ratio: 1/1) {
+@media (max-aspect-ratio: 1/1), (max-width: 90000px) {
   .sb-title, .intro .t-mega { font-size: calc(var(--u) * 10); }
   .sb-copy { top: calc(var(--u) * 46); bottom: calc(var(--u) * 6); justify-content: flex-start; }
   .sb-tacho { top: calc(var(--u) * 12); width: calc(var(--u) * 28); }
@@ -560,7 +560,7 @@
 }
 
 /* ═══ PORTRAIT — final tweaks (standby CTA must always be visible) ═══ */
-@media (max-aspect-ratio: 1/1) {
+@media (max-aspect-ratio: 1/1), (max-width: 90000px) {
   .sb-tacho { top: calc(var(--u) * 9); width: calc(var(--u) * 21); }
   .sb-logo { top: calc(var(--u) * 3.4); width: calc(var(--u) * 17); }
   .sb-copy { top: calc(var(--u) * 33); bottom: calc(var(--u) * 6); justify-content: flex-start; }

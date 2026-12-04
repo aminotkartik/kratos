@@ -65,6 +65,7 @@ button {
   overflow: hidden;
   background: var(--canvas);
   font-family: var(--w-font-ui);
+  /* fallback only — inside the reel the stage sets --u from its own 9:16 box */
   --u: min(1vw, 1.7778vh);
   --pad-x: calc(var(--u) * 6);
   --pad-t: calc(var(--u) * 5);
@@ -77,7 +78,7 @@ button {
 .wrapped-root.ui-hidden[data-status="ended"] {
   cursor: none;
 }
-@media (max-aspect-ratio: 1/1) {
+@media (max-aspect-ratio: 1/1), (max-width: 90000px) {
   .wrapped-root {
     --u: min(2.6vw, 1.25vh);
     --pad-x: calc(var(--u) * 3.2);
@@ -391,7 +392,7 @@ button {
 .hud-total {
   display: none;
 }
-@media (max-aspect-ratio: 1/1) {
+@media (max-aspect-ratio: 1/1), (max-width: 90000px) {
   .hud {
     inset: calc(var(--u) * 2.4) var(--pad-x) auto;
   }
@@ -482,7 +483,7 @@ button {
 .pc-btn:first-child { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
 .pc-btn:first-child:hover { background: var(--accent); filter: brightness(1.08); }
 .pc-sep { width: 1px; height: calc(var(--u) * 1.6); background: rgba(255, 255, 255, 0.16); margin: 0 calc(var(--u) * 0.3); }
-@media (max-aspect-ratio: 1/1) {
+@media (max-aspect-ratio: 1/1), (max-width: 90000px) {
   .pc-hint { display: none; }
   .pc-wrap { justify-content: center; }
 }
@@ -627,7 +628,7 @@ button {
   animation: fadeIn 1.2s 0.4s both;
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-@media (max-aspect-ratio: 1/1) {
+@media (max-aspect-ratio: 1/1), (max-width: 90000px) {
   .sb-copy { width: auto; right: var(--pad-x); top: auto; bottom: calc(var(--u) * 7); justify-content: flex-end; }
   .sb-title { font-size: calc(var(--u) * 12.5); }
   .sb-logo { width: calc(var(--u) * 16); }

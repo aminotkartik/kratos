@@ -62,22 +62,44 @@ export function RecapReel() {
   const [busy, setBusy] = useState(false);
   /** cinema mode: every control hides and the reel plays end to end */
   const [cinema, setCinema] = useState(false);
+  /** the element we hand to the Fullscreen API, so "full screen" is literal */
+  const rootRef = useRef<HTMLElement | null>(null);
 
   const chapter = chapters[index];
   const palette = palettes[chapterPalette[chapter.id] ?? "emerald"];
   const cardId = chapterCard[chapter.id];
   const card: Card | undefined = cardId ? cards.find((c) => c.id === cardId) : undefined;
 
-  /* cinema mode: hide the UI, restart from the top, play through */
+  /* cinema mode: hide the UI, go true fullscreen, restart from the top, play through */
   const beginCinema = useCallback(() => {
     audio.init();
     setCinema(true);
     goTo(0);
     start();
+    /* real fullscreen: drop the browser chrome and the desktop surround.
+       Rejections (iOS Safari, permission policies) are fine — the CSS stage
+       already fills the viewport on its own. */
+    const el = rootRef.current;
+    if (el && !document.fullscreenElement && el.requestFullscreen) {
+      el.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+    }
   }, [goTo, start]);
 
   /* leaving cinema on Escape or after a tap that is not a swipe */
-  const exitCinema = useCallback(() => setCinema(false), []);
+  const exitCinema = useCallback(() => {
+    setCinema(false);
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }, []);
+
+  /* if fullscreen is dismissed by the browser (Esc, swipe away), keep the two
+     states in sync rather than leaving controls hidden on a windowed stage */
+  useEffect(() => {
+    const onFs = () => {
+      if (!document.fullscreenElement) setCinema(false);
+    };
+    document.addEventListener("fullscreenchange", onFs);
+    return () => document.removeEventListener("fullscreenchange", onFs);
+  }, []);
 
   /* the story starts on the first tap: audio only unlocks on a gesture */
   const begin = useCallback(() => {
@@ -129,6 +151,7 @@ export function RecapReel() {
           break;
         case "Escape":
           setCinema(false);
+          if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
           break;
         case "f":
           setCinema((c) => !c);
@@ -156,7 +179,7 @@ export function RecapReel() {
     const moved = Math.hypot(dx, dy);
     // a tap while watching brings the controls back — the only way out on a phone
     if (moved < 12 && performance.now() - t.t < 320) {
-      if (cinema) setCinema(false);
+      if (cinema) exitCinema();
       return;
     }
     if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(dy)) {
@@ -202,19 +225,25 @@ export function RecapReel() {
   return (
     <WrappedContext.Provider value={{ clock, reducedMotion: false, cue: (n) => audio.cue(n) }}>
       <main
+        ref={rootRef}
         className={`rl-root ${status === "paused" ? "is-paused" : ""} ${cinema ? "is-cinema" : ""}`}
         style={{ ["--ink" as string]: palette.ink }}
         onPointerDown={onDown}
         onPointerUp={onUp}
         onPointerCancel={() => (touch.current = null)}
       >
-        {/* the colour field behind the scene; the scene itself is full-bleed on top */}
-        <Aurora palette={palette} seed={index} />
+        {/* ── the 9:16 stage: everything lives inside this box ──
+            The frame is locked to 9:16 in CSS, so the scene, the colour field
+            and every control share one canvas and nothing can drift outside it.
+            On a phone that canvas fills the screen; on anything else it is
+            letterboxed rather than stretched into the wrong shape. */}
+        <div className="rl-stage">
+          <Aurora palette={palette} seed={index} />
 
-        {/* the original experience, unchanged */}
-        <div className="rl-scene">
-          <WrappedStage index={index} runId={runId} />
-        </div>
+          {/* the original experience, unchanged */}
+          <div className="rl-scene">
+            <WrappedStage index={index} runId={runId} />
+          </div>
 
         {/* ── reel chrome ── */}
         {!cinema && <div className="rl-progress" aria-hidden="false">
@@ -279,7 +308,8 @@ export function RecapReel() {
           </button>
         )}
 
-        {toast && <div className="rl-toast">{toast}</div>}
+          {toast && <div className="rl-toast">{toast}</div>}
+        </div>
       </main>
     </WrappedContext.Provider>
   );
