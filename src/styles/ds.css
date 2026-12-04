@@ -1893,11 +1893,15 @@ body.route-story #root {
    every scene's own wrapper, dim the photo primitive itself and let the two
    places where the image IS the story (the montage cuts and the disc) keep
    their presence. */
-.rl-stage .scene .photo { opacity: 0.26; }
-.rl-stage .cut .photo { opacity: 0.62; }
-.rl-stage .cut-hold .photo { opacity: 0.3; }
+/* One control, not two. The wrappers (.stats-bg, .acad-bg) used to dim the photo
+   as well, so the effective visibility was wrapper x photo — around 5%, which is
+   why the imagery read as almost absent. The wrappers now pass through and this
+   is the single knob. */
+.rl-stage .scene .photo { opacity: 0.46; }
+.rl-stage .cut .photo { opacity: 0.82; }
+.rl-stage .cut-hold .photo { opacity: 0.62; }
 .rl-stage .artist-disc .photo { opacity: 1; }
-.rl-stage .outro-photo .photo { opacity: 0.5; }
+.rl-stage .outro-photo .photo { opacity: 0.72; }
 
 /* ── display type takes the chapter's colour ───────────────────────────────
    In the references the hero line is never plain white: it is the accent, or a
