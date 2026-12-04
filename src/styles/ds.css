@@ -2001,6 +2001,27 @@ body.route-story #root {
   animation-iteration-count: infinite;
   animation-direction: alternate;
 }
+/* ── spectral flow canvas ─────────────────────────────────────────────────
+   Sits above the CSS arcs and below the scene, clipped to the same 9:16 box.
+   When the shader cannot start, the host is marked .no-webgl and the arcs show
+   through instead — the canvas removes itself from the paint. */
+.flow-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+.has-webgl > .flow-canvas { opacity: 1; }
+/* the arcs are the fallback now, so they only need to be present, not loud */
+.no-webgl .aurora-field { opacity: 1; }
+.has-webgl .aurora-veil,
+.has-webgl .aurora-grain { opacity: 0.35; }
+
 /* ── spilled ribbons ───────────────────────────────────────────────────────
    On each chapter change a few long, soft sheets of colour sweep across the
    frame — the neon paint running from one slide into the next. They travel once

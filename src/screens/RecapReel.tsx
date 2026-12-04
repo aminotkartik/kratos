@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { buildCards, identityBlock, type Card } from "../data/recap";
 import { Aurora, palettes } from "../components/reel/Aurora";
+import { FlowCanvas } from "../components/reel/FlowCanvas";
 import { WrappedStage } from "../components/wrapped/WrappedStage";
 import { WrappedContext } from "../components/wrapped/PlaybackContext";
 import { WrappedProgress } from "../components/wrapped/WrappedProgress";
@@ -241,7 +242,10 @@ export function RecapReel() {
             On a phone that canvas fills the screen; on anything else it is
             letterboxed rather than stretched into the wrong shape. */}
         <div className="rl-stage">
+          {/* the spectral flow shader drives the background; the CSS arcs sit
+              beneath it and take over when WebGL is unavailable */}
           <Aurora palette={palette} seed={index} />
+          <FlowCanvas slide={index} paused={status === "paused"} />
 
           {/* the original experience, unchanged */}
           <div className="rl-scene">
