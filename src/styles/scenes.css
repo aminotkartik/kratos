@@ -427,7 +427,11 @@
   .stat-label { font-size: calc(var(--u) * 5.4); }
   .stats-marquee { font-size: calc(var(--u) * 30); }
   /* workshop */
-  .workshop-copy { width: auto; left: var(--pad-x); right: var(--pad-x); top: calc(var(--u) * 14); }
+  /* the base rule centres this block with `translate: 0 -50%`; overriding `top`
+     alone left that translate in place, so the whole headline was lifted by half
+     its height and "YOU DIDN'T" rendered ~51px above the top of the frame. On a
+     phone the block starts at the frame's top padding instead. */
+  .workshop-copy { width: auto; left: var(--pad-x); right: var(--pad-x); top: var(--pad-t); translate: none; }
   .ws-h1 { font-size: calc(var(--u) * 6.4); } .ws-h2 { font-size: calc(var(--u) * 8); }
   .workshop-stat { inset: auto var(--pad-x) calc(var(--u) * 19) var(--pad-x); top: auto; translate: none; width: auto; text-align: left; }
   .ws-num { font-size: calc(var(--u) * 18); }
