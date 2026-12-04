@@ -33,8 +33,13 @@ export const identity = {
 
 /* ───────────────────── team-supplied draft stats ───────────────────── */
 export const teamSupplied = {
-  /** total listening time on the workshop playlists — drives the hero card */
-  minutesListened: 128406 as Metric,
+  /**
+   * Total listening time on the workshop playlists. Drives the hero card.
+   * Set to a real figure (e.g. 128406) and the minutes card appears with its
+   * all-nighters tile. Left null in the repo: this file never carries invented
+   * numbers, so until the team supplies it the hero falls back to all-nighters.
+   */
+  minutesListened: null as Metric,
   allNighters: 46,
   fbDeadlinesMetAt1159: 18,
   hoursLostToCfdCrashes: 348,
