@@ -261,7 +261,9 @@ export const intro = {
 /* ───────────────────────── timeline ───────────────────────── */
 export type ChapterId =
   | "ignition" | "numbers" | "workshop" | "academics" | "phrase" | "deptwar"
-  | "genre" | "hour" | "toxic" | "artist" | "champions" | "finale";
+  | "genre" | "hour" | "toxic" | "artist"
+  /* in the type, out of the sequence: see the note in `chapters` */
+  | "champions" | "finale";
 
 export type ChapterMeta = { id: ChapterId; label: string; ms: number; tx: "wipe" | "zoom" | "glitch" | "flash" | "slice" };
 
@@ -277,8 +279,9 @@ export const chapters: ChapterMeta[] = [
   { id: "hour", label: "MOST ACTIVE HOUR", ms: 4600, tx: "flash" },
   { id: "toxic", label: "MOST TOXIC RELATIONSHIP", ms: 4200, tx: "wipe" },
   { id: "artist", label: "TOP ARTIST", ms: 4000, tx: "zoom" },
-  { id: "champions", label: "THE CHAMPIONSHIP REVEAL", ms: 8800, tx: "flash" },
-  { id: "finale", label: "THE FINAL FRAME", ms: 7000, tx: "zoom" },
+  /* the championship reveal and the closing frame were removed from the reel;
+     `champions`/`finale` keep their ids so the data, share cards and scene
+     modules below stay intact and the sequence can be extended again later */
 ];
 
 export const totalMs = chapters.reduce((a, c) => a + c.ms, 0);

@@ -56,7 +56,7 @@ const chapterCard: Record<string, string> = {
 };
 
 export function RecapReel() {
-  const { status, index, runId, start, toggle, next, prev, goTo, clock } = useWrappedPlayback();
+  const { status, index, runId, start, toggle, next, prev, goTo, restart, clock } = useWrappedPlayback();
   const cards = useMemo(() => buildCards(), []);
   const [toast, setToast] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -216,11 +216,14 @@ export function RecapReel() {
   }, [toast]);
 
   /* the chip reads like a now-playing line */
+  const isLastChapter = index === chapters.length - 1;
   const chip = useMemo(() => {
-    if (chapter.id === "ignition") return `Wrapped ${identityBlock.wrappedLabel}`;
-    if (chapter.id === "finale") return `${identityBlock.team}`;
+    if (index === 0) return `Wrapped ${identityBlock.wrappedLabel}`;
+    /* the closing chapter now carries the team name, since the finale card that
+       used to do it is out of the sequence */
+    if (index === chapters.length - 1) return `${identityBlock.team}`;
     return card ? card.kicker : chapter.label.toLowerCase();
-  }, [chapter, card]);
+  }, [chapter, card, index]);
 
   return (
     <WrappedContext.Provider value={{ clock, reducedMotion: false, cue: (n) => audio.cue(n) }}>
@@ -257,7 +260,7 @@ export function RecapReel() {
             </svg>
           </button>
 
-          <div className={`rl-chip ${chapter.id === "ignition" ? "muted" : ""}`}>{chip}</div>
+          <div className={`rl-chip ${index === 0 ? "muted" : ""}`}>{chip}</div>
 
           <button className="rl-round" onClick={() => { audio.init(); toggle(); }} aria-label={status === "paused" ? "Play" : "Pause"}>
             <svg viewBox="0 0 24 24" fill="currentColor">
@@ -274,8 +277,8 @@ export function RecapReel() {
         )}
 
         {!cinema && <footer className="rl-foot">
-          <button className="rl-next" onClick={() => { audio.init(); next(); }} aria-label="Next chapter">
-            <span>Next</span>
+          <button className="rl-next" onClick={() => { audio.init(); isLastChapter ? restart() : next(); }} aria-label={isLastChapter ? "Replay" : "Next chapter"}>
+            <span>{isLastChapter ? "Replay" : "Next"}</span>
             <i>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 5v14m0 0 6-6m-6 6-6-6" />
