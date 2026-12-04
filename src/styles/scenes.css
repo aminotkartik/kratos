@@ -32,7 +32,7 @@
 /* ═══ 02 NUMBERS ═══ */
 /* the photograph is a texture on the colour field now, not a backdrop that
    hides it — dimmed and lifted away from the type */
-.stats-bg { position: absolute; inset: 0; opacity: 0.2; animation: fadeIn 0.3s both; }
+.stats-bg { position: absolute; inset: 0; opacity: 1; animation: fadeIn 0.3s both; }
 .stats-bg .photo { background: transparent; }
 .stats-bg::after {
   content: "";
@@ -107,7 +107,7 @@
 
 /* ═══ 04 ACADEMIC DAMAGE ═══ */
 .acad { display: flex; flex-direction: column; gap: calc(var(--u) * 1.8); background: #0a0507; }
-.acad-bg { position: absolute; inset: 0; opacity: 0.5; }
+.acad-bg { position: absolute; inset: 0; opacity: 1; }
 .acad-errlog { position: absolute; right: 0; top: 0; bottom: 0; width: calc(var(--u) * 42); overflow: hidden; display: flex; flex-direction: column; gap: calc(var(--u) * 1.2); padding-top: calc(var(--u) * 4); font-size: max(9px, calc(var(--u) * 0.9)); color: rgba(255, 164, 43, 0.25); white-space: nowrap; animation: errScroll 5s linear infinite; }
 @keyframes errScroll { from { transform: translateY(0); } to { transform: translateY(calc(var(--u) * -12)); } }
 .acad-rededge { position: absolute; inset: 0; box-shadow: inset 0 0 calc(var(--u) * 14) calc(var(--u) * 2) rgba(255, 40, 20, 0.5); animation: redPulse 0.7s ease-in-out infinite alternate; pointer-events: none; }
@@ -333,7 +333,7 @@
 
 /* ═══ 10 ARTIST ═══ */
 .artist { background: #0d0d0d; }
-.artist-bg { position: absolute; inset: 0; opacity: 0.8; }
+.artist-bg { position: absolute; inset: 0; opacity: 1; }
 .artist-dust { z-index: 1; }
 .artist-copy { position: absolute; left: var(--pad-x); top: var(--pad-t); bottom: var(--pad-b); width: 52%; display: flex; flex-direction: column; justify-content: center; z-index: 3; }
 .artist-kicker { font-family: var(--font-display); font-weight: var(--display-wght); font-stretch: var(--display-wdth); font-size: calc(var(--u) * 3.6); color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }

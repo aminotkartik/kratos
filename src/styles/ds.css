@@ -1887,8 +1887,53 @@ body.route-story #root {
 .rl-stage .stage,
 .rl-stage .chapter,
 .rl-stage .scene { background: transparent; }
-.rl-stage .stats-bg { opacity: 0.34; }
-.rl-stage .artist-bg { opacity: 0.5; }
+/* ── photography is a texture, not the backdrop ────────────────────────────
+   The references lead with type and gradient and let imagery sit at the edge of
+   perception; the scenes were built the opposite way round. Rather than patch
+   every scene's own wrapper, dim the photo primitive itself and let the two
+   places where the image IS the story (the montage cuts and the disc) keep
+   their presence. */
+/* One control, not two. The wrappers (.stats-bg, .acad-bg) used to dim the photo
+   as well, so the effective visibility was wrapper x photo — around 5%, which is
+   why the imagery read as almost absent. The wrappers now pass through and this
+   is the single knob. */
+.rl-stage .scene .photo { opacity: 0.46; }
+.rl-stage .cut .photo { opacity: 0.82; }
+.rl-stage .cut-hold .photo { opacity: 0.62; }
+.rl-stage .artist-disc .photo { opacity: 1; }
+.rl-stage .outro-photo .photo { opacity: 0.72; }
+
+/* ── display type takes the chapter's colour ───────────────────────────────
+   In the references the hero line is never plain white: it is the accent, or a
+   tint of it. These are the headline classes each scene already uses, so this
+   changes colour only — no layout, no copy, no structure. Numbers and small
+   metadata stay at full contrast. */
+.rl-stage .stat-label,
+.rl-stage .genre-a,
+.rl-stage .genre-b,
+.rl-stage .champ-mega,
+.rl-stage .artist-name,
+.rl-stage .artist-pre,
+.rl-stage .ws-h1,
+.rl-stage .ws-h2,
+.rl-stage .all-1,
+.rl-stage .all-2,
+.rl-stage .acad-h1,
+.rl-stage .acad-h2,
+.rl-stage .oc-team,
+.rl-stage .war-name {
+  color: var(--accent);
+  text-shadow: none;
+}
+/* the line that carries the emotion gets the softer ink; the stat stays bright */
+.rl-stage .genre-b,
+.rl-stage .artist-name,
+.rl-stage .oc-team {
+  color: var(--ink);
+}
+.rl-stage .stat-val {
+  color: var(--ink);
+}
 .rl-stage .scene { padding: var(--pad-t) var(--pad-x) var(--pad-b); }
 
 /* the reel supplies its own header and progress, so the scene's stand down */
@@ -1956,6 +2001,44 @@ body.route-story #root {
   animation-iteration-count: infinite;
   animation-direction: alternate;
 }
+/* ── spilled ribbons ───────────────────────────────────────────────────────
+   On each chapter change a few long, soft sheets of colour sweep across the
+   frame — the neon paint running from one slide into the next. They travel once
+   and leave; nothing keeps moving, so the field still settles behind the copy. */
+.aurora-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.aurora-ribbons {
+  position: absolute;
+  inset: -20%;
+}
+.aurora-ribbons i {
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  display: block;
+  border-radius: 50% / 40%;
+  mix-blend-mode: screen;
+  filter: blur(13px) saturate(1.6);
+  opacity: 0;
+  will-change: transform, opacity;
+  /* ribbons lead the incoming chapter and clear out before the copy settles,
+     so the paint and the type never animate over each other */
+  animation-delay: calc(var(--rd, 0s) - 0.22s);
+  animation-name: ribSweep;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.28, 1);
+  animation-fill-mode: both;
+}
+@keyframes ribSweep {
+  0%   { opacity: 0; transform: translate3d(-24%, 18%, 0) scaleY(0.5) skewY(-4deg); }
+  18%  { opacity: 0.95; }
+  46%  { opacity: 0.75; }
+  72%  { opacity: 0.28; }
+  100% { opacity: 0; transform: translate3d(24%, -14%, 0) scaleY(1.1) skewY(4deg); }
+}
+
 /* a slow breathe only — no travel, so it never competes with the copy */
 @keyframes auroraBreathe {
   from { transform: scale(1); opacity: 0.6; }
@@ -2401,5 +2484,6 @@ body.route-story #root {
 
 @media (prefers-reduced-motion: reduce) {
   .aurora-band i { animation: none; }
+  .aurora-ribbons i { animation: none; opacity: 0; }
   .rl-stack { animation-duration: 0.01ms; }
 }
