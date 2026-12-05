@@ -124,19 +124,20 @@ export const statSlides: StatSlide[] = [
 /* ───────────────────────── scene 03: workshop ───────────────────────── */
 
 /**
- * The opening montage runs on its own clock so the six photographs can be read
- * rather than strobing past. `cut` is the hold per frame, in seconds: it was
- * 0.374s and is now ten times that. The chapter's duration below is derived from
- * the same numbers, so the copy can never land on top of a frame.
+ * The opening montage runs on its own clock so the chapter length and the cue
+ * schedule follow the cuts instead of being hand-tuned. `cut` is the hold per
+ * frame, in seconds, and it stays fast on purpose: the six frames are meant to
+ * strobe past (01 → 06) like a contact sheet, not to hold. Slowing the count of
+ * the numbers down is done in <Counter>, not here.
  */
 export const workshopMontage = {
   start: 0.15,
-  cut: 3.74,
+  cut: 0.374,
   frames: 6,
-  /** seconds the copy + counter beat needs after the last frame holds:
+  /** seconds the copy + counter beat needs after the last frame lands:
       headline in at +0.05, counter at +1.5 → +2.5, badge at +2.15, then a beat
-      to read it before the reel cuts */
-  outro: 4.2,
+      to read it before the reel cuts (≈ the 5.3s this chapter always ran) */
+  outro: 2.9,
 };
 export const workshopHoldAt = workshopMontage.start + workshopMontage.frames * workshopMontage.cut;
 
