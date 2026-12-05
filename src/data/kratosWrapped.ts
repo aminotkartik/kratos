@@ -122,10 +122,29 @@ export const statSlides: StatSlide[] = [
 ];
 
 /* ───────────────────────── scene 03: workshop ───────────────────────── */
+
+/**
+ * The opening montage runs on its own clock so the six photographs can be read
+ * rather than strobing past. `cut` is the hold per frame, in seconds: it was
+ * 0.374s and is now ten times that. The chapter's duration below is derived from
+ * the same numbers, so the copy can never land on top of a frame.
+ */
+export const workshopMontage = {
+  start: 0.15,
+  cut: 3.74,
+  frames: 6,
+  /** seconds the copy + counter beat needs after the last frame holds:
+      headline in at +0.05, counter at +1.5 → +2.5, badge at +2.15, then a beat
+      to read it before the reel cuts */
+  outro: 4.2,
+};
+export const workshopHoldAt = workshopMontage.start + workshopMontage.frames * workshopMontage.cut;
+
 export const workshop = {
   headline: ["YOU DIDN'T BUILD A CAR.", "YOU BUILT A LIFESTYLE."],
   allNighters: teamSupplied.allNighters,
   survivorBadge: `${teamSupplied.workshopSurvivorRanking} OF WORKSHOP SURVIVORS`,
+  montage: workshopMontage,
   /**
    * Drop genuine workshop / fabrication / late-night photographs in here
    * (import them in assets.ts). When present they are cut into the montage
@@ -270,7 +289,9 @@ export type ChapterMeta = { id: ChapterId; label: string; ms: number; tx: "wipe"
 export const chapters: ChapterMeta[] = [
   { id: "ignition", label: "THE IGNITION", ms: 5600, tx: "flash" },
   { id: "numbers", label: "THE YEAR IN NUMBERS", ms: 5200, tx: "glitch" },
-  { id: "workshop", label: "THE WORKSHOP NEVER SLEPT", ms: 5300, tx: "slice" },
+  /* the montage holds each of its six frames for 3.74s, so this chapter owns the
+     time the images need; it is derived from the montage, not hand-tuned */
+  { id: "workshop", label: "THE WORKSHOP NEVER SLEPT", ms: Math.round((workshopHoldAt + workshopMontage.outro) * 1000), tx: "slice" },
   { id: "phrase", label: "MOST PLAYED PHRASE", ms: 6400, tx: "zoom" },
   { id: "deptwar", label: "THE DEPARTMENTAL WAR", ms: 5600, tx: "slice" },
   { id: "genre", label: "TOP GENRE", ms: 4000, tx: "glitch" },

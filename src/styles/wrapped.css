@@ -262,7 +262,11 @@ button {
 @keyframes kFade { from { opacity: 0; } to { opacity: 1; } }
 
 .t-mega { font-family: var(--font-display); font-weight: var(--display-wght); font-stretch: var(--display-wdth); letter-spacing: -0.045em; font-size: calc(var(--u) * 13); line-height: 0.88; text-transform: uppercase; margin: 0; color: #fff; }
-.t-outline .k-ch { color: transparent; -webkit-text-stroke: max(1.5px, calc(var(--u) * 0.18)) var(--accent); }
+/* the second word of the title lockup is filled, never outlined: hollow display
+   type over a moving colour field reads as a rendering fault, and its thin
+   strokes vanished entirely on a phone. */
+.t-solid,
+.t-solid .k-ch { color: var(--accent); -webkit-text-stroke: 0; text-shadow: 0 calc(var(--u) * 0.28) calc(var(--u) * 1.5) rgba(0, 0, 0, 0.5); }
 /* eyebrow: uppercase UI label, not a telemetry readout */
 .mono-kicker { font-family: var(--w-font-ui); font-weight: 700; font-size: max(10px, calc(var(--u) * 1.15)); color: var(--text-2); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: calc(var(--u) * 1.2); display: flex; align-items: center; gap: calc(var(--u) * 0.8); }
 .mono-kicker::before { content: ""; width: calc(var(--u) * 2.2); height: 1px; background: var(--accent); flex: none; }
@@ -544,7 +548,8 @@ button {
 }
 .sb-title { font-size: calc(var(--u) * 8.4); }
 .sb-title span { display: block; }
-.t-outline-solid { color: transparent; -webkit-text-stroke: max(1.5px, calc(var(--u) * 0.14)) var(--accent); }
+/* the standby wordmark uses the same solid lockup as the ignition title */
+.t-solid { display: block; }
 .t-sub {
   font-family: var(--w-font-ui);
   font-weight: 700;
