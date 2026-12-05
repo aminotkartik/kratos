@@ -9,3 +9,6 @@ server-dist
 
 # verification screenshots from the reel audit
 shots/
+
+# render output from the MP4 export
+.exports/

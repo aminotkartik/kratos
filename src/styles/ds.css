@@ -2282,6 +2282,16 @@ body.route-story #root {
 }
 
 /* ── bottom row ───────────────────────────────────────────────────────────── */
+/* On a phone the row is tight: four controls plus the share button. The share
+   label is the only elastic thing in it, so it drops a size before anything
+   overlaps the edge. */
+@media (max-width: 430px) {
+  .rl-share { font-size: 12.5px; padding: 0 12px; }
+}
+@media (max-width: 375px) {
+  .rl-share { font-size: 12px; padding: 0 9px; }
+  .rl-foot { gap: 9px; left: 13px; right: 13px; }
+}
 .rl-foot {
   position: absolute;
   z-index: 12;
@@ -2342,6 +2352,50 @@ body.route-story #root {
 .rl-share:hover { background: #fff; }
 .rl-share:active { transform: scale(0.98); }
 .rl-share:disabled { opacity: 0.7; cursor: progress; }
+
+/* ── MP4 export ───────────────────────────────────────────────────────────────
+   A sibling of the share button. It fills in as the render advances (the bar is
+   a transform, so it costs nothing), and turns into a plain download link once
+   the file is ready. */
+.rl-mp4 {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background 0.16s, transform 0.16s;
+}
+.rl-mp4:hover { background: rgba(255, 255, 255, 0.26); }
+.rl-mp4:active { transform: scale(0.97); }
+.rl-mp4 svg { position: relative; width: 17px; height: 17px; opacity: 0.9; }
+.rl-mp4 b { position: relative; font: inherit; font-variant-numeric: tabular-nums; }
+.rl-mp4.is-busy { cursor: progress; }
+.rl-mp4 i {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: rgba(255, 255, 255, 0.22);
+  transition: transform 0.3s ease-out;
+}
+/* on a narrow phone the row cannot hold four controls at full width */
+@media (max-width: 400px) {
+  .rl-mp4 { padding: 0 11px; gap: 5px; }
+  .rl-mp4 b { font-size: 11.5px; }
+  .rl-share { font-size: 12.5px; }
+}
 
 .rl-sound {
   flex: none;
@@ -2442,6 +2496,7 @@ body.route-story #root {
 @media (hover: none) {
   .rl-exit { display: none; }
 }
+
 
 .rl-toast {
   position: absolute;

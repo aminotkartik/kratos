@@ -15,6 +15,7 @@ import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { buildCards } from "../src/data/recap";
 import { renderCardPng } from "./card";
+import { handleVideoRequest, isVideoRequest } from "./video-api";
 
 const PORT = Number(process.env.PORT ?? 4173);
 const DIST = path.resolve(process.cwd(), "dist");
@@ -59,6 +60,13 @@ async function main() {
         "content-length": png.length,
       });
       res.end(png);
+      return;
+    }
+
+    /* video export: jobs are keyed by id, so any instance that started one
+       can serve its progress and its file */
+    if (isVideoRequest(url.pathname)) {
+      await handleVideoRequest(req.url ?? "/", res, origin);
       return;
     }
 

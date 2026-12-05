@@ -24,3 +24,9 @@ Run against a dev server on :5199:
 
 `audit3.mjs` prints one line per overflowing element; `cin2.mjs` also asserts
 fullscreen leaves the 9:16 ratio and the composition untouched.
+
+## Related tools
+
+`../export-mp4.mjs` records the reel to an MP4 on a fixed timeline (no dropped
+frames, soundtrack included), and `../verify-mp4.mjs` checks a finished file for
+frame spacing, frozen frames and audio. See `../export-mp4-README.md`.

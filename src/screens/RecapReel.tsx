@@ -9,6 +9,7 @@ import { useWrappedPlayback } from "../hooks/useWrappedPlayback";
 import { chapters } from "../data/kratosWrapped";
 import { audio } from "../lib/audio";
 import { shareRecap, shareCardFile } from "../lib/share";
+import { useVideoExport } from "../hooks/useVideoExport";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    THE RECAP REEL — chaos, presented
@@ -65,6 +66,8 @@ export function RecapReel() {
   const [cinema, setCinema] = useState(false);
   /** the element we hand to the Fullscreen API, so "full screen" is literal */
   const rootRef = useRef<HTMLElement | null>(null);
+  /* MP4 export: rendered by the server so the frames are the compositor's own */
+  const video = useVideoExport();
 
   const chapter = chapters[index];
   const palette = palettes[chapterPalette[chapter.id] ?? "emerald"];
@@ -216,6 +219,14 @@ export function RecapReel() {
     return () => window.clearTimeout(id);
   }, [toast]);
 
+  /* the export panel reports back through the same toast the share path uses */
+  useEffect(() => {
+    if (!video.job) return;
+    if (video.job.state === "ready") setToast("Video saved · MP4 with sound");
+    else if (video.job.state === "unavailable") setToast("Video export is not set up here");
+    else if (video.job.state === "error") setToast(video.job.error ?? "Export failed");
+  }, [video.job?.state]);
+
   /* the chip reads like a now-playing line */
   const isLastChapter = index === chapters.length - 1;
   const chip = useMemo(() => {
@@ -296,6 +307,30 @@ export function RecapReel() {
           <button className="rl-share" onClick={onShare} disabled={busy}>
             {busy ? "Preparing…" : "Share this story"}
           </button>
+
+          {/* The MP4 export. The render runs on the server: it lays the reel out
+              at the video's own size and captures the compositor's frames, so
+              nothing is ever dropped or duplicated. */}
+          <a
+            className={`rl-mp4 ${video.busy ? "is-busy" : ""}`}
+            href={video.href ?? undefined}
+            download={video.href ? "kratos-wrapped-2025-26.mp4" : undefined}
+            onClick={(e) => {
+              audio.init();
+              if (video.href) return; // ready: let the download happen
+              e.preventDefault();
+              if (!video.busy) void video.start({ height: 960 });
+            }}
+            aria-label={video.href ? "Download the MP4" : "Export the reel as an MP4 with sound"}
+            title={video.href ? "Download the MP4" : "Export as MP4 — video and sound"}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 6.5A1.5 1.5 0 0 1 5.5 5h9A1.5 1.5 0 0 1 16 6.5v11A1.5 1.5 0 0 1 14.5 19h-9A1.5 1.5 0 0 1 4 17.5v-11Z" />
+              <path d="m16 9.5 4-2.2v9.4l-4-2.2" />
+            </svg>
+            <b>{video.href ? "Save MP4" : video.busy ? `${Math.round(video.job!.progress * 100)}%` : "MP4"}</b>
+            {video.busy && <i style={{ transform: `scaleX(${video.job!.progress})` }} />}
+          </a>
 
           <button className="rl-cinema" onClick={beginCinema} aria-label="Hide controls and play the reel">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">

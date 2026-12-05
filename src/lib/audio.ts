@@ -1,49 +1,49 @@
 /**
  * Tiny WebAudio synth — electric-motor startup, hum, hits, whooshes.
  * Nothing is created or played until `init()` is called from a user gesture.
+ *
+ * The same voice code also renders the soundtrack *offline* for the MP4 export:
+ * an `OfflineAudioContext` can build the exact same graph and render it faster
+ * than realtime, sample-accurate, so the video and its audio never drift.
  */
+import type { ChapterId } from "../data/kratosWrapped";
+import { chapters, chapterStartMs, totalMs } from "../data/kratosWrapped";
+import { cueSchedule } from "./cues";
+
 export type CueName = "ignite" | "tick" | "hit" | "whoosh" | "alarm" | "ping" | "riser" | "sting";
 
-class KratosAudio {
-  private ctx: AudioContext | null = null;
-  private master: GainNode | null = null;
-  private noise: AudioBuffer | null = null;
-  private droneNodes: AudioNode[] = [];
-  muted = false;
+/** How loud the whole soundtrack sits. Shared by live playback and the export. */
+const MASTER_GAIN = 0.8;
+/** The drone fades out this long after the reel starts (matches the app's timer). */
+const DRONE_MS = 4500;
 
-  get ready() {
-    return !!this.ctx;
+/**
+ * Deterministic white noise. `Math.random` would make every export sound
+ * slightly different; a fixed seed means the exported file is reproducible.
+ */
+function makeNoise(ctx: BaseAudioContext, seconds = 1, seed = 0x9e3779b9): AudioBuffer {
+  const rate = ctx.sampleRate;
+  const buf = ctx.createBuffer(1, Math.max(1, Math.floor(rate * seconds)), rate);
+  const d = buf.getChannelData(0);
+  let s = seed >>> 0;
+  for (let i = 0; i < d.length; i++) {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    d[i] = (s / 0xffffffff) * 2 - 1;
   }
+  return buf;
+}
 
-  init() {
-    if (this.ctx) {
-      void this.ctx.resume();
-      return;
-    }
-    const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AC) return;
-    this.ctx = new AC();
-    this.master = this.ctx.createGain();
-    this.master.gain.value = this.muted ? 0 : 0.8;
-    const comp = this.ctx.createDynamicsCompressor();
-    this.master.connect(comp).connect(this.ctx.destination);
-    // 1s of white noise reused for whooshes/impacts
-    const len = this.ctx.sampleRate;
-    this.noise = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-    const d = this.noise.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
-    void this.ctx.resume();
-  }
-
-  /** current mute state, so UI toggles can render the right icon */
-  isMuted() {
-    return this.muted;
-  }
-
-  setMuted(m: boolean) {
-    this.muted = m;
-    if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : 0.8, this.ctx.currentTime, 0.05);
-  }
+/**
+ * The voices. Every method takes an absolute time in the target context and
+ * schedules against it, so the same code drives live playback (where the time is
+ * `ctx.currentTime`) and an offline render (where it is the cue's timestamp).
+ */
+class Voices {
+  constructor(
+    private ctx: BaseAudioContext,
+    private master: AudioNode,
+    private noise: AudioBuffer,
+  ) {}
 
   private env(g: GainNode, t: number, peak: number, attack: number, decay: number) {
     g.gain.cancelScheduledValues(t);
@@ -53,7 +53,6 @@ class KratosAudio {
   }
 
   private osc(type: OscillatorType, f0: number, f1: number, t: number, dur: number, peak: number, lp?: number) {
-    if (!this.ctx || !this.master) return;
     const o = this.ctx.createOscillator();
     const g = this.ctx.createGain();
     o.type = type;
@@ -74,7 +73,6 @@ class KratosAudio {
   }
 
   private burst(t: number, dur: number, peak: number, f0: number, f1: number, q = 1.2) {
-    if (!this.ctx || !this.master || !this.noise) return;
     const s = this.ctx.createBufferSource();
     s.buffer = this.noise;
     s.loop = true;
@@ -90,10 +88,8 @@ class KratosAudio {
     s.stop(t + dur + 0.1);
   }
 
-  /** persistent low electric hum */
-  startDrone() {
-    if (!this.ctx || !this.master || this.droneNodes.length) return;
-    const t = this.ctx.currentTime;
+  /** persistent low electric hum, from `t` until `stopAt` */
+  drone(t: number, stopAt: number) {
     const g = this.ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(0.07, t + 2);
@@ -111,26 +107,14 @@ class KratosAudio {
     a.connect(g);
     b.connect(g);
     g.connect(this.master);
-    a.start();
-    b.start();
-    lfo.start();
-    this.droneNodes = [a, b, lfo, g];
+    a.start(t);
+    b.start(t);
+    lfo.start(t);
+    [a, b, lfo].forEach((o) => o.stop(stopAt + 2));
+    if (stopAt > t) g.gain.setTargetAtTime(0.0001, stopAt, 0.4);
   }
 
-  stopDrone() {
-    if (!this.ctx) return;
-    const [a, b, lfo, g] = this.droneNodes as [OscillatorNode, OscillatorNode, OscillatorNode, GainNode];
-    if (!g) return;
-    const t = this.ctx.currentTime;
-    g.gain.cancelScheduledValues(t);
-    g.gain.setTargetAtTime(0.0001, t, 0.4);
-    [a, b, lfo].forEach((o) => o.stop(t + 2));
-    this.droneNodes = [];
-  }
-
-  cue(name: CueName) {
-    if (!this.ctx || !this.master) return;
-    const t = this.ctx.currentTime + 0.01;
+  cue(name: CueName, t: number) {
     switch (name) {
       case "ignite": {
         // electric motor spool-up
@@ -138,7 +122,6 @@ class KratosAudio {
         this.osc("sine", 180, 3400, t + 0.1, 2.9, 0.05);
         this.osc("square", 90, 420, t + 0.1, 2.9, 0.025, 900);
         this.burst(t, 3, 0.05, 200, 2600, 0.7);
-        this.startDrone();
         break;
       }
       case "tick":
@@ -173,4 +156,100 @@ class KratosAudio {
   }
 }
 
+class KratosAudio {
+  private ctx: AudioContext | null = null;
+  private master: GainNode | null = null;
+  private voices: Voices | null = null;
+  private droneOn = false;
+  muted = false;
+
+  get ready() {
+    return !!this.ctx;
+  }
+
+  init() {
+    if (this.ctx) {
+      void this.ctx.resume();
+      return;
+    }
+    const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AC) return;
+    this.ctx = new AC();
+    this.master = this.ctx.createGain();
+    this.master.gain.value = this.muted ? 0 : MASTER_GAIN;
+    const comp = this.ctx.createDynamicsCompressor();
+    this.master.connect(comp).connect(this.ctx.destination);
+    this.voices = new Voices(this.ctx, this.master, makeNoise(this.ctx));
+    void this.ctx.resume();
+  }
+
+  /** current mute state, so UI toggles can render the right icon */
+  isMuted() {
+    return this.muted;
+  }
+
+  setMuted(m: boolean) {
+    this.muted = m;
+    if (this.master && this.ctx) this.master.gain.setTargetAtTime(m ? 0 : MASTER_GAIN, this.ctx.currentTime, 0.05);
+  }
+
+  /** persistent low electric hum; it fades itself out after the intro */
+  startDrone() {
+    if (!this.ctx || !this.voices || this.droneOn) return;
+    const t = this.ctx.currentTime;
+    this.voices.drone(t, t + DRONE_MS / 1000);
+    this.droneOn = true;
+    window.setTimeout(() => (this.droneOn = false), DRONE_MS);
+  }
+
+  stopDrone() {
+    this.droneOn = false;
+  }
+
+  cue(name: CueName) {
+    if (!this.ctx || !this.voices) return;
+    this.voices.cue(name, this.ctx.currentTime + 0.01);
+    if (name === "ignite") this.startDrone();
+  }
+}
+
 export const audio = new KratosAudio();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   OFFLINE SOUNDTRACK — the same voices, rendered for the MP4 export.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/** Seconds at which each chapter begins, derived from the one master timeline. */
+export const chapterStartsSec: Array<{ id: ChapterId; at: number; ms: number }> = chapters.map((c, i) => ({
+  id: c.id,
+  at: chapterStartMs[i] / 1000,
+  ms: c.ms,
+}));
+
+/**
+ * Render the reel's full soundtrack into an AudioBuffer.
+ *
+ * Mirrors exactly what playback does: a whoosh as each chapter arrives, the
+ * cue schedule for that chapter, Ignition's motor spool-up, and the drone that
+ * hums under the first four and a half seconds.
+ */
+export async function renderSoundtrack(sampleRate = 48000): Promise<AudioBuffer> {
+  const seconds = totalMs / 1000 + 0.5; // a little tail for the last reverb-ish decays
+  const Offline = window.OfflineAudioContext || (window as unknown as { webkitOfflineAudioContext: typeof OfflineAudioContext }).webkitOfflineAudioContext;
+  if (!Offline) throw new Error("This browser cannot render audio offline.");
+  const ctx = new Offline(2, Math.ceil(seconds * sampleRate), sampleRate);
+
+  const master = ctx.createGain();
+  master.gain.value = MASTER_GAIN;
+  const comp = ctx.createDynamicsCompressor();
+  master.connect(comp).connect(ctx.destination);
+  const voices = new Voices(ctx, master, makeNoise(ctx));
+
+  for (const ch of chapterStartsSec) {
+    voices.cue("whoosh", ch.at + 0.01);
+    for (const ev of cueSchedule[ch.id] ?? []) voices.cue(ev.cue, ch.at + 0.01 + ev.at);
+  }
+  voices.drone(0, DRONE_MS / 1000);
+
+  return ctx.startRendering();
+}
