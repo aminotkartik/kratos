@@ -1,6 +1,6 @@
 import type { CueName } from "./audio";
 import type { ChapterId } from "../data/kratosWrapped";
-import { chapters, statSlides } from "../data/kratosWrapped";
+import { chapters, statSlides, workshopHoldAt, workshopMontage } from "../data/kratosWrapped";
 
 export type CueEvent = { at: number; cue: CueName };
 
@@ -13,9 +13,13 @@ const rep = (cue: CueName, start: number, step: number, n: number): CueEvent[] =
 export const cueSchedule: Record<ChapterId, CueEvent[]> = {
   ignition: [{ at: 0.1, cue: "ignite" }, { at: 3.0, cue: "hit" }, { at: 3.1, cue: "sting" }],
   numbers: rep("hit", 0.45, statStep, statSlides.length),
-  /* six cuts at 0.374s each, held 10% longer than the original 0.34s;
-     the two hits land with the headline slam and the stat hold */
-    workshop: [...rep("tick", 0.2, 0.374, 6), { at: 2.6, cue: "hit" }, { at: 3.75, cue: "hit" }],
+  /* one tick per montage cut (the cuts now hold 3.74s each); the two hits land
+     with the headline slam and the all-nighters counter */
+  workshop: [
+    ...rep("tick", workshopMontage.start + 0.05, workshopMontage.cut, workshopMontage.frames),
+    { at: workshopHoldAt + 0.05, cue: "hit" },
+    { at: workshopHoldAt + 1.55, cue: "hit" },
+  ],
   academics: [{ at: 1.4, cue: "alarm" }, { at: 3.3, cue: "hit" }],
   phrase: [{ at: 0.5, cue: "ping" }, { at: 3.6, cue: "ping" }],
   deptwar: [{ at: 0.5, cue: "hit" }, { at: 2.3, cue: "sting" }, ...rep("tick", 3.4, 0.4, 4)],

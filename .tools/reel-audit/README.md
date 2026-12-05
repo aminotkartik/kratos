@@ -24,3 +24,21 @@ Run against a dev server on :5199:
 
 `audit3.mjs` prints one line per overflowing element; `cin2.mjs` also asserts
 fullscreen leaves the 9:16 ratio and the composition untouched.
+
+## Paused-frame captures
+
+`audit3.mjs` only measures boxes; `frames.mjs` takes an actual screenshot at a
+given moment inside a chapter, with animations frozen at that instant, so you can
+see what a viewer sees (this is how the unreadable phrase counter and the masked
+01:47 photos were caught).
+
+    CH=6 AT=4400 node .tools/reel-audit/frames.mjs 720 1280 hour
+    # -> shots/hour-c07-t4400.png   (CH is 0-based, AT is ms into the chapter)
+
+Pass several timestamps and/or chapters as a CSV (`CH=1,3 AT=1800,4400`) and two
+switches are handy: `CHROME=1` keeps the reel's own header/footer chrome instead
+of hiding it, and `dump.mjs` prints the computed boxes/colours for one chapter
+when a screenshot alone doesn't explain a problem.
+
+Captures at 720x1280 with more than one timestamp take ~15s each, so give the
+run a `timeout` of 300s or more rather than the usual 60.
