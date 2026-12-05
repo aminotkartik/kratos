@@ -30,7 +30,7 @@ export function WrappedStandby({ ready, progress, onStart }: { ready: boolean; p
       <div className="sb-copy">
                 <h1 className="t-mega sb-title">
           <span>KRATOS</span>
-          <span className="t-outline-solid">RACING</span>
+          <span className="t-solid">RACING</span>
         </h1>
         <p className="t-sub">{intro.sub}</p>
         <p className="intro-tag static">{intro.tagline}</p>

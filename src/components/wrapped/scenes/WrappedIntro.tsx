@@ -31,7 +31,7 @@ export function WrappedIntro() {
 
         <div className="beat-hold intro-title-wrap" style={{ ["--s" as string]: 3.1 }}>
           <Kinetic text={intro.title[0]} variant="slam" delay={3.15} stagger={0.045} className="t-mega" as="h1" />
-          <Kinetic text={intro.title[1]} variant="slam" delay={3.35} stagger={0.045} className="t-mega t-outline" as="h2" />
+          <Kinetic text={intro.title[1]} variant="slam" delay={3.35} stagger={0.045} className="t-mega t-solid" as="h2" />
           <Kinetic text={intro.sub} variant="slide" delay={3.95} stagger={0.02} className="t-sub" as="p" />
           <p className="intro-tag" style={{ ["--d" as string]: "4.6s" }}>
             {intro.tagline}

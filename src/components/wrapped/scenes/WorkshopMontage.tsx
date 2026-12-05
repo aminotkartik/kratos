@@ -2,10 +2,11 @@ import { photos, type Photo as PhotoT } from "../../../data/assets";
 import { workshop } from "../../../data/kratosWrapped";
 import { Counter, Kinetic, Photo, Sparks } from "../primitives";
 
-/* Each frame holds 10% longer than the original 0.34s cut, so the six montage
-   photographs get room to land instead of strobing past. */
-const CUT = 0.374;
-const START = 0.15;
+/* The six montage frames (01 → 06) are a strobe, and they stay one: 0.374s per
+   cut, which is the pace this scene was built around. The chapter duration and
+   the cue ticks are derived from the same numbers, so the copy only lands once
+   the last frame has gone by. */
+const { cut: CUT, start: START } = workshop.montage;
 
 type Frame = { tag: string; note: string; photo: PhotoT };
 

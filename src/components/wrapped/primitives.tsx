@@ -83,6 +83,12 @@ export const Kinetic = memo(function Kinetic({
 });
 
 /* ───────────────────────── Counter ───────────────────────── */
+
+/* Every count-up in the reel runs 10% slower than its scene asks for: the digits
+   were arriving a touch before the eye could follow them. One multiplier here
+   keeps that single-sourced instead of re-tuning each call site. */
+const COUNT_SLOW = 1.1;
+
 export function Counter({
   to,
   from = 0.2,
@@ -98,7 +104,7 @@ export function Counter({
   className?: string;
   ease?: "outQuart" | "outCubic" | "inOutCubic" | "linear";
 }) {
-  const v = useCounter(to, from, from + dur, ease ?? "outQuart");
+  const v = useCounter(to, from, from + dur * COUNT_SLOW, ease ?? "outQuart");
   const s = String(Math.round(v)).padStart(pad, "0");
   return (
     <span className={cx("counter", className)} aria-label={String(to)}>

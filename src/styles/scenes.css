@@ -273,11 +273,11 @@
 
 /* ═══ 08 ACTIVE HOUR ═══ */
 .hour { background: #000; }
-.night-cut { position: absolute; inset: 0; opacity: 0; animation: cutShow 0.26s linear var(--s) forwards; }
+.night-cut { position: absolute; inset: 0; opacity: 0; animation: cutShow 0.36s linear var(--s) forwards; }
 .night-cut .photo img { animation-delay: var(--s); }
 .night-cut.last { animation: holdIn 0.05s linear var(--s) forwards; }
 .night-cut::after { content: ""; position: absolute; inset: 0; background: var(--info); opacity: 0; animation: cutFlash 0.2s ease-out var(--s) forwards; }
-.night-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.8)); opacity: 0; animation: holdIn 0.2s linear 3.05s forwards; }
+.night-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.8)); opacity: 0; animation: holdIn 0.2s linear 2.95s forwards; }
 .clock-ring { position: absolute; left: 50%; top: 46%; width: calc(var(--u) * 44); aspect-ratio: 1; translate: -50% -50%; opacity: 0.55; animation: clockDock 0.6s cubic-bezier(0.7, 0, 0.2, 1) 3s forwards; }
 .clock-ring svg { width: 100%; height: 100%; display: block; }
 .clock { position: absolute; left: 50%; top: 46%; translate: -50% -50%; text-align: center; z-index: 2; animation: clockDock 0.6s cubic-bezier(0.7, 0, 0.2, 1) 3s forwards; }
@@ -473,7 +473,9 @@
   /* hour */
   .clock-ring { width: calc(var(--u) * 36); top: 40%; } .clock { top: 40%; }
   .clock-digits { font-size: calc(var(--u) * 10.5); }
-  @keyframes clockDock { to { transform: translate(calc(var(--u) * -6), calc(var(--u) * -26)) scale(0.35); opacity: 0.9; } }
+  /* the docked clock lands in the frame's upper-left, clear of the reel's
+     header pill (it used to park directly behind it, digits and all) */
+  @keyframes clockDock { to { transform: translate(calc(var(--u) * -11), calc(var(--u) * -20)) scale(0.35); opacity: 0.9; } }
   .hour-k { font-size: calc(var(--u) * 6.2); } .hour-l { font-size: calc(var(--u) * 3.6); }
   /* toxic */
   .toxic-pair { flex-direction: column; gap: calc(var(--u) * 0.6); }
@@ -615,3 +617,98 @@
   .war-right { padding-bottom: calc(var(--u) * 25); }
   .war-line { font-size: calc(var(--u) * 3.8); bottom: calc(var(--u) * 8); }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   REVIEW PASS — legibility, overlap and imagery fixes
+   Everything below is scoped to the reel stage (.rl-stage) because that is the
+   only canvas the scenes render on, and it needs to out-rank the stage's own
+   "photography is a texture" and "scenes are transparent" rules in ds.css.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 02 numbers: the longest label ran into the frame edge ───────────────────
+   "ALL-NIGHTERS" is one nowrap word; at 5u it was wider than the padded column
+   and its last letters were clipped by the stage. 4.4u keeps the whole word
+   inside the column on every 9:16 canvas. */
+.rl-stage .scene.stats .stat-label { font-size: calc(var(--u) * 4.4); }
+
+/* ── 03 workshop: the 46 sat on top of "LIFESTYLE." ──────────────────────────
+   The copy was pinned to the top of the frame and the stat block to
+   `bottom: 19u`, so the moment the headline ran to four lines (portrait) the
+   giant counter landed straight across "YOU BUILT A LIFESTYLE.".
+   Both blocks now flow in one column — headline, then the number, its label and
+   the ranking badge — so they can never overlap at any stage height. */
+.rl-stage .scene.workshop {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.rl-stage .scene.workshop .workshop-copy {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  translate: none;
+}
+.rl-stage .scene.workshop .workshop-stat {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  translate: none;
+  text-align: left;
+  margin-top: calc(var(--u) * 2.6);
+}
+.rl-stage .scene.workshop .ws-h1 { font-size: calc(var(--u) * 5); }
+.rl-stage .scene.workshop .ws-h2 { font-size: calc(var(--u) * 5.4); margin-top: calc(var(--u) * 0.6); letter-spacing: -0.008em; }
+.rl-stage .scene.workshop .ws-num { font-size: calc(var(--u) * 13); }
+.rl-stage .scene.workshop .ws-num-label { font-size: calc(var(--u) * 3.6); }
+.rl-stage .scene.workshop .ws-badge {
+  font-size: max(10px, calc(var(--u) * 1.7));
+  padding: calc(var(--u) * 0.7) calc(var(--u) * 1.2);
+  margin-top: calc(var(--u) * 1.2);
+}
+
+/* ── 05 phrase: white type on a field that washed out to white ───────────────
+   This was the only chapter whose own background was transparent, so the
+   spectral field's blown-out cores sat directly behind the white kicker. The
+   scene now lays a deep plate of its own, and the two blurred leak blobs are
+   quiet, dark tints rather than beacons. */
+.rl-stage .scene.phrase {
+  background: radial-gradient(ellipse at 50% 28%, #0a1014 0%, #08090b 58%, #050506 100%);
+}
+.rl-stage .scene.phrase .phrase-bg span:first-child {
+  background: radial-gradient(circle, rgba(10, 38, 82, 0.55), transparent 66%);
+  opacity: 0.6;
+}
+.rl-stage .scene.phrase .phrase-bg span:last-child {
+  background: radial-gradient(circle, rgba(8, 46, 26, 0.5), transparent 66%);
+  opacity: 0.6;
+}
+/* the counter was pure white with a green bloom — the brightest thing on the
+   screen, right next to the brightest part of the field. It is a solid, quiet
+   figure now: dark enough to sit still, still the first thing you read. */
+.rl-stage .scene.phrase .plays-num {
+  color: #cfd8cf;
+  text-shadow: 0 calc(var(--u) * 0.2) calc(var(--u) * 1.2) rgba(0, 0, 0, 0.8);
+}
+.rl-stage .scene.phrase .phrase-kicker { color: #f2f6f0; text-shadow: 0 calc(var(--u) * 0.2) calc(var(--u) * 1.6) rgba(0, 0, 0, 0.7); }
+
+/* ── 08 hour: the photographs after 01:47 were invisible ─────────────────────
+   Three layers were multiplying to near-black: the stage-wide photo veil
+   (opacity .46), the "night" grade (brightness .46) and the vignette on top.
+   The montage is now the brightest thing in its chapter — the still frame of a
+   full workshop at 01:47 is the point of the beat. */
+.rl-stage .scene.hour .night-cut .photo { opacity: 0.96; }
+.rl-stage .scene.hour .night-cut .photo img {
+  filter: grayscale(0.66) contrast(1.1) brightness(0.76) saturate(1.15) hue-rotate(100deg);
+}
+.rl-stage .scene.hour .night-cut .photo::after {
+  background:
+    linear-gradient(180deg, rgba(6, 26, 16, 0.3) 0%, rgba(4, 14, 10, 0.46) 58%, rgba(3, 4, 4, 0.78) 100%),
+    radial-gradient(ellipse at 62% 28%, rgba(30, 215, 96, 0.14), transparent 62%);
+}
+.rl-stage .scene.hour .night-shade {
+  background: radial-gradient(ellipse at 50% 44%, transparent 56%, rgba(0, 0, 0, 0.55) 100%);
+}
+/* the stamp is a caption in the corner, not a line of text in the flow — without
+   `position: absolute` its inset did nothing and it printed over the clock */
+.rl-stage .scene.hour .hour-stamp { position: absolute; bottom: calc(var(--u) * 12); }

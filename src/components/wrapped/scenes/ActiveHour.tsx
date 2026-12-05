@@ -34,9 +34,10 @@ export function ActiveHour() {
 
   return (
     <section className="scene hour">
-      {/* late-night montage */}
+      {/* late-night montage — one still every 0.36s, so the workshop at 01:47
+          registers as a room rather than a flicker */}
       {nightFrames.map((p, i) => (
-        <div key={i} className={`night-cut ${i === nightFrames.length - 1 ? "last" : ""}`} style={{ ["--s" as string]: `${3.1 + i * 0.26}s` }}>
+        <div key={i} className={`night-cut ${i === nightFrames.length - 1 ? "last" : ""}`} style={{ ["--s" as string]: `${3.0 + i * 0.36}s` }}>
           <Photo photo={p} grade="night" move={i % 2 ? "left" : "right"} dur={1.6} />
         </div>
       ))}
